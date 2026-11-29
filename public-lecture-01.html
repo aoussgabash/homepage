@@ -127,6 +127,14 @@ async function setupDeck(lecture,rawKey){
   edited[3]=edited[3].replace('The date 1300 BCE on the sketch is debated.','The historical dating of these events is disputed.').replace('whose historical birth year is uncertain','whose birth is commonly dated to c. 6–4 BCE');
   return edited
  });
+ if(key===timelineKey&&slides.length){
+  const last=slides[slides.length-1].slice();
+  const arQuote='«لن يحل الذكاء الاصطناعي محل البشر، ولكن البشر الذين يستخدمون الذكاء الاصطناعي سيحلون محل البشر الذين لا يستخدمونه».';
+  const enQuote='“AI Won’t Replace Humans — But Humans With AI Will Replace Humans Without AI.”';
+  if(!last[1].includes(arQuote))last[1]+='\n\n'+arQuote;
+  if(!last[3].includes(enQuote))last[3]+='\n\n'+enQuote;
+  slides=slides.slice();slides[slides.length-1]=last;
+ }
  return slides.map(row=>{if(row.length===5)return row;const original=fallback.find(v=>v[4]&&(v[0]===row[0]||v[2]===row[2]));return original?[...row,original[4]]:row});
  }
  let slides=await readDraft(timelineKey,lecture.slides);
@@ -218,6 +226,10 @@ async function setupDeck(lecture,rawKey){
    if(art.credit){const source=document.createElement('a');source.href=art.src;source.textContent=art.credit;caption.append(source);
     if(art.license){const license=document.createElement('a');license.href=art.license;license.textContent=' ↗';license.setAttribute('aria-label','License');caption.append(license)}}
    figure.append(image,caption);article.append(figure)
+  }
+  if(row[3].includes('AI Won’t Replace Humans — But Humans With AI Will Replace Humans Without AI.')){
+   const citation=document.createElement('a');citation.href='https://hbr.org/2023/08/ai-wont-replace-humans-but-humans-with-ai-will-replace-humans-without-ai';citation.textContent='Karim R. Lakhani · Harvard Business Review · 04.08.2023';citation.dir='ltr';citation.style.cssText='display:block;text-align:center;color:inherit;font-size:0.85em;margin:.4em 0;grid-column:1/-1';article.append(citation);
+   article.querySelectorAll('p').forEach(p=>p.style.whiteSpace='pre-line');
   }
   article.append(timelineStrip(row));return article
  }
