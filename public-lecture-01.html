@@ -109,6 +109,9 @@ async function setupDeck(lecture,rawKey){
   .replace(/(?:^|[ \t|·•])(?:دقائق|دقيقة|minutes?|mins?\.?)(?=$|[\s:：|·•)\]])/giu,'')
   .replace(/[ \t]*[|·•][ \t]*(?=\n|$)/g,'')
   .replace(/[ \t]+([،؛.])/g,'$1')
+  .replace(/(?:^|\r?\n)[^\S\r\n]*(?:[([][^\S\r\n]*)?(?:ال)?دق(?:ائق|يقة)(?:[^\S\r\n]*[:：.]?[^\S\r\n]*[0-9٠-٩۰-۹–—:-]*)?(?:[^\S\r\n]*[)\]])?[^\S\r\n]*(?=\r?\n|$)/gmu,'')
+  .replace(/(?:^|\r?\n)[^\S\r\n]*(?:minutes?|mins?\.?)(?:[^\S\r\n]*[:：.]?[^\S\r\n]*[0-9–—:-]*)?[^\S\r\n]*(?=\r?\n|$)/gimu,'')
+  .replace(/(?:\s|^)(?:الدقائق|الدقيقة|دقائق|دقيقة|minutes?|mins?\.?)[\s:：.]*$/iu,'')
   .trimEnd();
  async function readDraft(key, fallback){
  let slides=fallback;
