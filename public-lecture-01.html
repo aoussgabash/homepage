@@ -394,6 +394,19 @@ async function openLecture(rawKey){
  const extra=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(addition.iv)},key,bytes(addition.data))));
  lecture.ga=extra;lecture.figures[extra.birth[4]]=extra.birthFig;lecture.figures.overview.image=extra.overviewImage;lecture.figures.intervals.image=extra.endImage;lecture.figures[extra.row[4]]=extra.fig;lecture.layout=lecture.layout.replace('</ul>',extra.refs+'</ul>');
  byId('library').innerHTML=lecture.layout;
+ // Remove the requested audience and scheduling notices without touching other content.
+ function removeLectureNotices(root){
+  const patterns=[
+   /موجهة\s+إلى\s+طلاب\s+الكلية\s+ومهندسيها\s+وأعضاء\s+هيئتها\s+التدريسية\s*[.،؛]?/gu,
+   /[4٤][0٠]\s*دقيقة\s+للمحاضرة\s*و\s*[5٥]\s*دقائق\s+للمناقشة\s*[.،؛]?/gu,
+   /يحدد\s+الموعد\s+لاحق[ااًً]+\s*[.،؛]?/gu
+  ];
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  for(const node of nodes){let v=node.nodeValue;for(const p of patterns)v=v.replace(p,'');node.nodeValue=v}
+  for(const p of root.querySelectorAll('p,li'))if(!p.textContent.trim()&&!p.querySelector('a,button,img,input'))p.remove();
+ }
+ removeLectureNotices(byId('library'));
  byId('pdf').classList.add('button','primary');byId('lock').classList.add('button','secondary');
  byId('lock').onclick=()=>{try{sessionStorage.removeItem(studioSession)}catch{} URL.revokeObjectURL(byId('pdf').href);location.reload()};
  byId('title').textContent=lecture.title;byId('pdf').href=URL.createObjectURL(new Blob([bytes(lecture.pdf)],{type:'application/pdf'}));
