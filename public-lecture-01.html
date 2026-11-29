@@ -48,7 +48,7 @@ dialog::backdrop{background:rgba(2,8,15,.82);backdrop-filter:blur(7px)}
 .cover-periods li::before,.cover-periods li:last-child::after{content:"";position:absolute;right:-2px;top:-5px;width:7px;height:7px;border-radius:50%;background:currentColor}.cover-periods li:last-child::after{right:auto;left:-2px}
 .cover-periods bdi{display:block;line-height:1.4}.slide-page .cover-periods [lang=en],#print-deck .cover-periods [lang=en]{border:0;padding:0;text-align:center}.slide-page .cover-periods [lang=ar]{text-align:center}
 @media print{.cover-periods{print-color-adjust:exact}}
-</style></head><body>
+.period-note{display:flex;justify-content:center;flex-wrap:wrap;gap:.1rem .65rem;text-align:center;margin-top:.35rem;font-size:.72rem}.slide-page:has(.cover-periods){padding-bottom:8.5rem}@media screen and (max-width:600px){.slide-page:has(.cover-periods){padding-bottom:0}}@media print{#print-deck .slide-page:has(.cover-periods){padding-bottom:26mm}.period-note{font-size:7pt}}</style></head><body>
 <header class="site-header" dir="ltr"><div class="container nav-wrap"><a class="brand brand-identity" href="/" aria-label="AG academic homepage | الصفحة الأكاديمية الرئيسية">
         <img class="brand-logo" src="assets/brand/AG.svg" width="52" height="52" alt="AG Academic Ecosystem logo | شعار منظومة AG الأكاديمية">
         <span class="brand-code"><span class="ag">AG</span></span>
@@ -134,7 +134,7 @@ async function setupDeck(lecture,rawKey){
  function timelineStrip(row){
   const strip=document.createElement('footer');strip.className='era-strip';
   if(row[4]==='mechanism'){
-   const periods=[['من آدم إلى نوح','Adam to Noah'],['من نوح إلى عيسى','Noah to Jesus'],['من عيسى إلى 2050','Jesus to 2050']];
+   const periods=[['من آدم إلى نوح · نحو 1700 سنة','Adam to Noah · about 1,700 years'],['من نوح إلى عيسى · نحو 2300 سنة','Noah to Jesus · about 2,300 years'],['من عيسى إلى 2050 · نحو 2050 سنة','Jesus to 2050 · about 2,050 years']];
    const list=document.createElement('ol');list.className='cover-periods';list.dir='rtl';
    for(const [ar,en] of periods){
     const item=document.createElement('li');
@@ -143,7 +143,11 @@ async function setupDeck(lecture,rawKey){
     }
     list.append(item)
    }
-   strip.append(list);return strip
+   const note=document.createElement('small');note.className='period-note';
+   for(const [dir,label] of [['rtl','تفترض الفترتان الأوليان في الرسم نحو 4000 ق.م لآدم و2300 ق.م لنوح.'],['ltr','The first two spans assume c. 4000 BCE for Adam and c. 2300 BCE for Noah.']]){
+    const part=document.createElement('bdi');part.dir=dir;part.textContent=label;note.append(part)
+   }
+   strip.append(list,note);return strip
   }
   const period=periodMap[row[4]];
   const caption=document.createElement('div');caption.className='era-caption';
