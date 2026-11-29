@@ -30,6 +30,11 @@ dialog::backdrop{background:rgba(2,8,15,.82);backdrop-filter:blur(7px)}
 .slide-page.timeline-overview{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;padding:1rem;align-content:center}.timeline-overview>div{grid-column:auto;grid-row:1}.timeline-overview>div[lang=en]{border:0;padding:0}.timeline-overview figure{grid-column:1/-1;grid-row:2}.timeline-overview img{display:block;width:100%;max-height:none}.timeline-overview figcaption{display:none}
 @media screen and (max-width:700px){.timeline-overview figure{overflow-x:auto}.timeline-overview img{width:850px;max-width:none}}
 @media print{#print-deck .timeline-overview{grid-template-columns:1fr 1fr;padding:6mm;gap:3mm}#print-deck .timeline-overview img{width:100%;max-height:140mm}#print-deck .timeline-overview [lang=en]{border:0;padding:0}}
+.slide-page{position:relative;padding-bottom:5.5rem}
+.slide-page.illustrated,.slide-page.timeline-overview{padding-bottom:5.5rem}
+.era-strip{position:absolute;inset:auto 0 0;padding:.35rem max(1rem,4%) .6rem;border-top:1px solid #58727b;color:#e0f0f1;font:normal .78rem/1.25 Arial,Tahoma,sans-serif}
+.era-caption{display:flex;justify-content:center;gap:.8em;align-items:baseline;flex-wrap:wrap}.era-track{position:relative;height:2px;background:#82999e;margin:.6rem .15rem .35rem}.era-range,.era-dot{position:absolute;display:block}.era-range{height:3px;top:-.5px;background:#ffc675}.era-dot{top:50%;transform:translate(-50%,-50%);width:5px;height:5px;background:#9aadb0;border-radius:50%}.era-active{width:10px;height:10px;background:#ffc675;border:2px solid #422e16}.era-axis{position:relative;height:1.15em;color:inherit;font-size:.7rem}.era-axis span{position:absolute;transform:translateX(-50%)}.era-axis span:first-child{transform:none}.era-axis span:last-child{transform:translateX(-100%)}
+@media print{#print-deck .slide-page{padding-bottom:19mm}#print-deck .era-strip{color:#193540;padding:1mm 10mm 2mm;font-size:8pt;print-color-adjust:exact}#print-deck .era-axis{font-size:7pt}#print-deck .era-range,#print-deck .era-active{background:#a45d17}#print-deck .illustrated img{max-height:98mm}#print-deck .timeline-overview img{max-height:119mm}}
 </style></head><body>
 <header class="site-header" dir="ltr"><div class="container nav-wrap"><a class="brand brand-identity" href="/" aria-label="AG academic homepage | الصفحة الأكاديمية الرئيسية">
         <img class="brand-logo" src="assets/brand/AG.svg" width="52" height="52" alt="AG Academic Ecosystem logo | شعار منظومة AG الأكاديمية">
@@ -98,6 +103,27 @@ async function setupDeck(lecture,rawKey){
  }
  let current=0,adding=false;
  const form=byId('slide-form'),fields=['ar-title','ar-body','en-title','en-body'].map(byId);
+ const stripData={"iv":"PGCez4N32DoXkYuA","data":"TcrvidP1XF7MfdCBT9ux9/EYBYiR76b7/kuiRKYP+N8HKiHevgDjVHRndNDQ5mbAi2dqm/Y3jexu8jEE3EY5MEhkroGjjSw9hrQAmE0Uw/Q/0YHJM0aKdsFJu0tdlidxyJw9e63mUZSvkjZ9LKObmQ6SV902cVjUnmTyG4J+svuZs8bilasBLHDQmYFFFB1TyQeMxIz7rXoVy/l+/L/+uwvnaduJ9nr8HfruYTZFL7mMhFETuVCzNWczj5+k72o57fyMo0+lR08jULGTIPFtR71QzyRPSD5Q+Qtg9gWlMwciS1zU9KdL8mYuAhteEtBrgw5pTvSMlpBmdpZYKUWiSVYE+vpmwMcOTY4xJ+ccPaqzM03ZWTbZOjhaNrBj8ejzwILxHQ/Xo5CMqcyJqcc6p8BSUGn11qnc112AwKKYokt8pjgFYfsU2s9tD3kwfVdokDNc2xTYpNE1SdPaiPUlUNsGBxxwp1VS4eIkpcU1r6VIiHy/5uAYANPt8cHVwnlEWWemmIZtrUb1fykDX2gXumAgquXo/nlgyBxj9KRM9eMshv1MEjf1vE7bvoRCKeVGelH2vI/zkLNseaqh+rDh4LUt34wbJ62qDCT7HL1iwW+ym44yBh1kV3ahDOsqcs/1KUluAVEdLfeBOjuv8hsjcCgX1XOQIVn99gjB+hSoi5LMn9IS2XNp7XqidqeSgZyn4yyJ764dvOOslDbfiXMjOdQDXEildvem4rlN6XvcAgWUweUEdRBDTDGpoyXIhwvA4QwbKPJ6Ra+p4hqaU2O1tFrb7fmLV/uqZDbipcutZJeYf6+ylnmolpT/nXgysiVLsliOvNEWL/B3m/QVt/WLeyJHOym7xtilxCo6dXfcbhyFVEUADFk6veDGstoEf3QqF4o0hI+VeO43w3eRVjYm/XGugnYxzPNr+8yS2Ts/QPALBFHrkn5u/UOz3aVFcgrKLjUhCmH7naOrGQpAnJJ71ht0+PzqS9YKZO5Vm9+lQ1EgCpPnHmfjT+hQ+sPohd+vMUaTjOqHnge+09Vmz1SHXrB+yNwFjBkj+4fdB/eHXkvOh/SGcQhySO50q/d6JuNZfXhTu/XFu4XgAqhGVNN1P0mlkp1Hl7L6AWEofmQbyLtyu1evYSz/HF783dD5Bf2gV9e8bNEE3nwcYpTirNDCHsqCBVduVqZB0wmqQn3zOVRLWFK/e1AQALlESgtKS9McMzeUjJxlQiDdsmE+hadiNIxCDEQRaYLksouOifxAVrMPTOH/zujTjlymBpWKQzZLU09E+vJkkFPrO34oOgq0ol6j2xFMvET+smN4mzONWW2brxoYKqfOMfjDwD1PhI7PoA8MlC/tG3nK+J2Y2aReACtKZ6HuGZCP9y5qlLVi1LBRa1oYugeyu7Oh56bIsUQevl54uu/tSw/ib3N9aeV3s5g3jhPLTH3bLzOgvTZruP4viDBUhUbD/xiDKtnhJDiKKqS2NqANUaY90um4xMMkZGv3Mb1N+T9leYlNEzgz2/SwYEG3NJ67tc5SczWtQpzVfnWJyXfM3ROLz+maD9PPRxhRUUosLwyNuOQpGgMjp6gARgHYUsv6kWMTiLledHH7Rk75T9q8vRpKPkD06bgp5BabIiVQ4fBb/GbfzvYwt3OfH3cMOpenGioVkJu5NH+DOz8tXK51rK/6oC4vQKeJU+1sBer/T0fC+SmBkYzSBgmyKQn/nQWq50Z7O3J6R74n/91e3udjhvZdPt0If9g/1h4lK1f4acrw3k7KYkmxOeqqqpvO/xDmfiqPbGQMjA3ZgyB5Vf7rgsT2zW4/DDYAnWhB/W2RZOQ3W9nBB98wqjN9gl5qYd1aeKoTAkJzTT+j8ntb/Bpo9MPxL6rzNurxWTTk/GE7IgYKAnPQjd2jMkIQGkRwUomWVen24kOSw45eVANTFeS5SmR3vOwBqh/qnPyRhhw/XMLn3Til2+8J018WZ0r9hWNvXM3mif7/1G8/h5k1jg=="};
+ const periodMap=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(stripData.iv)},cipher,bytes(stripData.data))));
+ function timelineStrip(row){
+  const strip=document.createElement('footer');strip.className='era-strip';
+  const period=periodMap[row[4]];
+  const caption=document.createElement('div');caption.className='era-caption';
+  for(const [direction,label] of [['rtl',period?.[2]||'المسار الزمني العام'],['ltr',period?.[3]||'Timeline overview']]){
+   const part=document.createElement('bdi');part.dir=direction;part.textContent=label;caption.append(part)
+  }
+  const track=document.createElement('div');track.className='era-track';track.dir='ltr';track.setAttribute('aria-hidden','true');
+  const start=period?.[0]??0,end=period?.[1]??14;
+  const range=document.createElement('i');range.className='era-range';range.style.left=start*100/14+'%';range.style.width=(end-start)*100/14+'%';track.append(range);
+  for(let i=0;i<=14;i++){
+   const dot=document.createElement('i');dot.className='era-dot'+(i===start||i===end?' era-active':'');dot.style.left=i*100/14+'%';track.append(dot)
+  }
+  const axis=document.createElement('div');axis.className='era-axis';axis.dir='ltr';
+  for(const [at,label] of [[0,'آدم / Adam'],[8,'1206'],[10,'1956'],[14,'2050']]){
+   const mark=document.createElement('span');mark.textContent=label;mark.style.left=at*100/14+'%';axis.append(mark)
+  }
+  strip.append(caption,track,axis);return strip
+ }
  function page(row){
   const article=document.createElement('article');article.className='slide-page';
   ['ar','en'].forEach((lang,i)=>{const block=document.createElement('div');block.lang=lang;block.dir=i?'ltr':'rtl';const title=document.createElement('h2'),p=document.createElement('p');title.textContent=row[i*2];p.textContent=row[i*2+1];block.append(title,p);article.append(block)});
@@ -113,7 +139,7 @@ async function setupDeck(lecture,rawKey){
     if(art.license){const license=document.createElement('a');license.href=art.license;license.textContent=' ↗';license.setAttribute('aria-label','License');caption.append(license)}}
    figure.append(image,caption);article.append(figure)
   }
-  return article
+  article.append(timelineStrip(row));return article
  }
  function render(){
   byId('slide').replaceChildren(page(slides[current]));byId('slide-count').textContent=(current+1)+' / '+slides.length;
