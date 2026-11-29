@@ -49,6 +49,7 @@ dialog::backdrop{background:rgba(2,8,15,.82);backdrop-filter:blur(7px)}
 .cover-periods bdi{display:block;line-height:1.4}.slide-page .cover-periods [lang=en],#print-deck .cover-periods [lang=en]{border:0;padding:0;text-align:center}.slide-page .cover-periods [lang=ar]{text-align:center}
 @media print{.cover-periods{print-color-adjust:exact}}
 .period-note{display:flex;justify-content:center;flex-wrap:wrap;gap:.1rem .65rem;text-align:center;margin-top:.35rem;font-size:.72rem}.slide-page:has(.cover-periods){padding-bottom:8.5rem}@media screen and (max-width:600px){.slide-page:has(.cover-periods){padding-bottom:0}}@media print{#print-deck .slide-page:has(.cover-periods){padding-bottom:26mm}.period-note{font-size:7pt}}.cover-dot-labels{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:end}.cover-dot-labels span{grid-row:1;line-height:1.25}.cover-dot-labels bdi{display:block}.cover-dot-labels span:first-child{grid-column:1;justify-self:start;text-align:right}.cover-dot-labels span:nth-child(2){grid-column:2/4;text-align:center}.cover-dot-labels span:nth-child(3){grid-column:4/6;text-align:center}.cover-dot-labels span:last-child{grid-column:5/7;justify-self:end;text-align:left}.slide-page:has(.cover-periods){padding-bottom:10.5rem}@media screen and (max-width:600px){.slide-page:has(.cover-periods){padding-bottom:0}.cover-dot-labels{font-size:.7rem}}@media print{#print-deck .slide-page:has(.cover-periods){padding-bottom:33mm}}
+.era-dates{position:relative;margin:0 .15rem;height:1.25em;direction:ltr;font:inherit;font-variant-numeric:tabular-nums}.era-dates bdi{position:absolute;top:0;white-space:nowrap;transform:translateX(-50%)}.era-dates.two-rows{height:2.6em}.era-dates .second-date{top:1.3em}.era-track{direction:ltr}
 </style></head><body>
 <header class="site-header" dir="ltr"><div class="container nav-wrap"><a class="brand brand-identity" href="/" aria-label="AG academic homepage | الصفحة الأكاديمية الرئيسية">
         <img class="brand-logo" src="assets/brand/AG.svg" width="52" height="52" alt="AG Academic Ecosystem logo | شعار منظومة AG الأكاديمية">
@@ -128,10 +129,12 @@ async function setupDeck(lecture,rawKey){
  }
  let current=0,adding=false;
  const form=byId('slide-form'),fields=['ar-title','ar-body','en-title','en-body'].map(byId);
- const stripData={"iv":"PGCez4N32DoXkYuA","data":"TcrvidP1XF7MfdCBT9ux9/EYBYiR76b7/kuiRKYP+N8HKiHevgDjVHRndNDQ5mbAi2dqm/Y3jexu8jEE3EY5MEhkroGjjSw9hrQAmE0Uw/Q/0YHJM0aKdsFJu0tdlidxyJw9e63mUZSvkjZ9LKObmQ6SV902cVjUnmTyG4J+svuZs8bilasBLHDQmYFFFB1TyQeMxIz7rXoVy/l+/L/+uwvnaduJ9nr8HfruYTZFL7mMhFETuVCzNWczj5+k72o57fyMo0+lR08jULGTIPFtR71QzyRPSD5Q+Qtg9gWlMwciS1zU9KdL8mYuAhteEtBrgw5pTvSMlpBmdpZYKUWiSVYE+vpmwMcOTY4xJ+ccPaqzM03ZWTbZOjhaNrBj8ejzwILxHQ/Xo5CMqcyJqcc6p8BSUGn11qnc112AwKKYokt8pjgFYfsU2s9tD3kwfVdokDNc2xTYpNE1SdPaiPUlUNsGBxxwp1VS4eIkpcU1r6VIiHy/5uAYANPt8cHVwnlEWWemmIZtrUb1fykDX2gXumAgquXo/nlgyBxj9KRM9eMshv1MEjf1vE7bvoRCKeVGelH2vI/zkLNseaqh+rDh4LUt34wbJ62qDCT7HL1iwW+ym44yBh1kV3ahDOsqcs/1KUluAVEdLfeBOjuv8hsjcCgX1XOQIVn99gjB+hSoi5LMn9IS2XNp7XqidqeSgZyn4yyJ764dvOOslDbfiXMjOdQDXEildvem4rlN6XvcAgWUweUEdRBDTDGpoyXIhwvA4QwbKPJ6Ra+p4hqaU2O1tFrb7fmLV/uqZDbipcutZJeYf6+ylnmolpT/nXgysiVLsliOvNEWL/B3m/QVt/WLeyJHOym7xtilxCo6dXfcbhyFVEUADFk6veDGstoEf3QqF4o0hI+VeO43w3eRVjYm/XGugnYxzPNr+8yS2Ts/QPALBFHrkn5u/UOz3aVFcgrKLjUhCmH7naOrGQpAnJJ71ht0+PzqS9YKZO5Vm9+lQ1EgCpPnHmfjT+hQ+sPohd+vMUaTjOqHnge+09Vmz1SHXrB+yNwFjBkj+4fdB/eHXkvOh/SGcQhySO50q/d6JuNZfXhTu/XFu4XgAqhGVNN1P0mlkp1Hl7L6AWEofmQbyLtyu1evYSz/HF783dD5Bf2gV9e8bNEE3nwcYpTirNDCHsqCBVduVqZB0wmqQn3zOVRLWFK/e1AQALlESgtKS9McMzeUjJxlQiDdsmE+hadiNIxCDEQRaYLksouOifxAVrMPTOH/zujTjlymBpWKQzZLU09E+vJkkFPrO34oOgq0ol6j2xFMvET+smN4mzONWW2brxoYKqfOMfjDwD1PhI7PoA8MlC/tG3nK+J2Y2aReACtKZ6HuGZCP9y5qlLVi1LBRa1oYugeyu7Oh56bIsUQevl54uu/tSw/ib3N9aeV3s5g3jhPLTH3bLzOgvTZruP4viDBUhUbD/xiDKtnhJDiKKqS2NqANUaY90um4xMMkZGv3Mb1N+T9leYlNEzgz2/SwYEG3NJ67tc5SczWtQpzVfnWJyXfM3ROLz+maD9PPRxhRUUosLwyNuOQpGgMjp6gARgHYUsv6kWMTiLledHH7Rk75T9q8vRpKPkD06bgp5BabIiVQ4fBb/GbfzvYwt3OfH3cMOpenGioVkJu5NH+DOz8tXK51rK/6oC4vQKeJU+1sBer/T0fC+SmBkYzSBgmyKQn/nQWq50Z7O3J6R74n/91e3udjhvZdPt0If9g/1h4lK1f4acrw3k7KYkmxOeqqqpvO/xDmfiqPbGQMjA3ZgyB5Vf7rgsT2zW4/DDYAnWhB/W2RZOQ3W9nBB98wqjN9gl5qYd1aeKoTAkJzTT+j8ntb/Bpo9MPxL6rzNurxWTTk/GE7IgYKAnPQjd2jMkIQGkRwUomWVen24kOSw45eVANTFeS5SmR3vOwBqh/qnPyRhhw/XMLn3Til2+8J018WZ0r9hWNvXM3mif7/1G8/h5k1jg=="};
+ const stripData={"iv": "YgSFZIuTsLXjJLWA", "data": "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"};
  const periodMap=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(stripData.iv)},cipher,bytes(stripData.data))));
- periodMap[lecture.ga.row[4]]=lecture.ga.period;
- periodMap[lecture.ga.birth[4]]=[10.4,11.3,'1962–1989 • هولاند وغولدبرغ','1962–1989 · Holland and Goldberg'];
+ // Milestones are equally spaced so recent events stay legible.
+ const years=[...new Set([...Object.values(periodMap).flatMap(period=>period.slice(0,2)),570,1943,1950,1965,1975,1983,2022])].sort((a,b)=>a-b);
+ const offset=year=>100*years.indexOf(year)/(years.length-1);
+ const dateLabel=year=>year<0?(([-4000,-2650,-2300,-1300,-270].includes(year)?'≈ ':'')+Math.abs(year)+' BCE'):String(year);
  function timelineStrip(row){
   const strip=document.createElement('footer');strip.className='era-strip';
   if(row[4]==='mechanism'){
@@ -158,21 +161,32 @@ async function setupDeck(lecture,rawKey){
    }
    strip.append(labels,list,note);return strip
   }
-  const period=periodMap[row[4]];
+  const legacyIndex=draftKey===legacyKey?lecture.legacySlides.findIndex(original=>original[0]===row[0]||original[2]===row[2]):-1;
+  const period=periodMap[row[4]||['legacy-title','elephant','legacy-syria'][legacyIndex]];
+  if(!period){strip.hidden=true;return strip}
   const caption=document.createElement('div');caption.className='era-caption';
   for(const [direction,label] of [['rtl',period?.[2]||'المسار الزمني العام'],['ltr',period?.[3]||'Timeline overview']]){
    const part=document.createElement('bdi');part.dir=direction;part.textContent=label;caption.append(part)
   }
   const track=document.createElement('div');track.className='era-track';track.dir='ltr';track.setAttribute('aria-hidden','true');
-  const start=period?.[0]??0,end=period?.[1]??14;
-  const range=document.createElement('i');range.className='era-range';range.style.left=start*100/14+'%';range.style.width=(end-start)*100/14+'%';track.append(range);
-  for(const i of [0,1,2,3,4,5,6,7,8,9,10,10.4,10.8,11,12,13,14]){
-   const dot=document.createElement('i');dot.className='era-dot'+(i===start||i===end?' era-active':'');dot.style.left=i*100/14+'%';track.append(dot)
+  const [start,end]=period;
+  const position=year=>100-offset(year);
+  const range=document.createElement('i');range.className='era-range';
+  range.style.left=position(end)+'%';range.style.width=(offset(end)-offset(start))+'%';track.append(range);
+  for(const year of years){
+   const dot=document.createElement('i');dot.className='era-dot'+(year===start||year===end?' era-active':'');
+   dot.style.left=position(year)+'%';track.append(dot)
   }
-  const axis=document.createElement('div');axis.className='era-axis';axis.dir='ltr';
-  for(const label of ['آدم / Adam','1206','1956','1962–1975','2050']){
-   const mark=document.createElement('span');mark.textContent=label;axis.append(mark)
+  const axis=document.createElement('div');axis.className='era-dates';axis.dir='ltr';
+  for(const year of new Set([start,end])){
+   const mark=document.createElement('bdi');mark.dir='ltr';mark.textContent=dateLabel(year);
+   mark.style.left=position(year)+'%';
+   if(position(year)>85)mark.style.transform='translateX(-100%)';
+   if(position(year)<15)mark.style.transform='none';
+   if(year!==start && offset(end)-offset(start)<25){mark.className='second-date';axis.classList.add('two-rows')}
+   axis.append(mark)
   }
+  track.title='محطات مرتبة زمنيا بمسافات تخطيطية | Milestones, not to scale';
   strip.append(caption,track,axis);return strip
  }
  function page(row){
