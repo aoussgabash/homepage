@@ -145,7 +145,7 @@ async function setupDeck(lecture,rawKey){
  function timelineStrip(row){
   const strip=document.createElement('footer');strip.className='era-strip';
   if(row[4]==='mechanism'){
-   const periods=[['من آدم إلى نوح · المدة غير معلومة','Adam to Noah · duration unknown'],['من نوح إلى عيسى · المدة غير معلومة','Noah to Jesus · duration unknown'],['من ميلاد عيسى إلى 2050 · نحو 2053–2055 سنة','Birth of Jesus to 2050 · about 2,053–2,055 years']];
+   const periods=[['من آدم إلى طوفان نوح · 1700 سنة تقريبا','Adam to Noah’s flood · approx. 1,700 years'],['من طوفان نوح إلى ميلاد عيسى · 2300 سنة تقريبا','Noah’s flood to Jesus’ birth · approx. 2,300 years'],['من ميلاد عيسى إلى 2050 · 2053–2055 سنة تقريبا','Birth of Jesus to 2050 · about 2,053–2,055 years']];
    const list=document.createElement('ol');list.className='cover-periods';list.dir='rtl';
    for(const [ar,en] of periods){
     const item=document.createElement('li');
@@ -155,22 +155,23 @@ async function setupDeck(lecture,rawKey){
     list.append(item)
    }
    const note=document.createElement('small');note.className='period-note';
-   for(const [dir,label] of [['rtl','ميلاد عيسى عليه السلام مؤرخ بنحو 6–4 ق.م. عام 2050 أفق مستقبلي.'],['ltr','Jesus was born c. 6–4 BCE. The year 2050 is a scenario horizon.']]){
+   for(const [dir,label] of [['rtl','أول مدتين وفق حساب أوشر التقليدي (آدم 4004 ق.م، الطوفان 2348 ق.م)، وتفتقران إلى إثبات تاريخي مستقل. ميلاد عيسى نحو 6–4 ق.م.'],['ltr','First two spans follow Ussher’s biblical chronology (Adam 4004 BCE, flood 2348 BCE), without independent historical confirmation. Jesus’ birth: c. 6–4 BCE.']]){
     const part=document.createElement('bdi');part.dir=dir;part.textContent=label;note.append(part)
    }
    const labels=document.createElement('div');labels.className='cover-dot-labels';labels.dir='rtl';
-   for(const [ar,en] of [['آدم','Adam'],['نوح','Noah'],['عيسى','Jesus'],['المستقبل القريب','Near future']]){
+   for(const [ar,en] of [['آدم','Adam'],['طوفان نوح','Noah’s flood'],['عيسى','Jesus'],['المستقبل القريب','Near future']]){
     const label=document.createElement('span');
     for(const [dir,value] of [['rtl',ar],['ltr',en]]){
      const line=document.createElement('bdi');line.dir=dir;line.textContent=value;label.append(line)
     }
     labels.append(label)
    }
+   const source=document.createElement('a');source.href='https://www.swartzentrover.com/cotor/e-books/christ/ussher/ussher_toc.htm';source.style.color='inherit';source.textContent='حوليات أوشر | Ussher’s Annals';note.append(source);
    strip.append(labels,list,note);return strip
   }
   if(['craft','observation'].includes(row[4])){
    const caption=document.createElement('div');caption.className='era-caption';
-   const labels=row[4]==='craft'?['آدم ونوح عليهما السلام · المدة بينهما غير معلومة','Adam and Noah · interval unknown']:['موسى عليه السلام · التاريخ مختلف عليه','Moses · historical dating disputed'];
+   const labels=row[4]==='craft'?['من آدم إلى طوفان نوح · 1700 سنة تقريبا وفق حساب أوشر التقليدي','Adam to Noah’s flood · approx. 1,700 years in Ussher’s biblical chronology']:['موسى عليه السلام · التاريخ مختلف عليه','Moses · historical dating disputed'];
    for(const [i,label] of labels.entries()){const part=document.createElement('bdi');part.dir=i?'ltr':'rtl';part.textContent=label;caption.append(part)}
    strip.append(caption);return strip
   }
