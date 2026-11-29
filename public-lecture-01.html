@@ -277,7 +277,7 @@ async function setupDeck(lecture,rawKey){
     const doc=new DOMParser().parseFromString(xml,'image/svg+xml');
     if(doc.querySelector('parsererror'))return src;
     for(const node of doc.querySelectorAll('text,tspan')){
-     for(const child of node.childNodes)if(child.nodeType===3)child.nodeValue=formatLectureDates(child.nodeValue);
+     for(const child of node.childNodes)if(child.nodeType===3)child.nodeValue=formatLectureDates(child.nodeValue).replace(/^\s*1206\s*CE\s*$/i,'c. 1136–1206 CE');
     }
     return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(doc));
    }catch{return src}
