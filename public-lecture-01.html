@@ -49,6 +49,7 @@ dialog::backdrop{background:rgba(2,8,15,.82);backdrop-filter:blur(7px)}
 .cover-periods bdi{display:block;line-height:1.4}.slide-page .cover-periods [lang=en],#print-deck .cover-periods [lang=en]{border:0;padding:0;text-align:center}.slide-page .cover-periods [lang=ar]{text-align:center}
 @media print{.cover-periods{print-color-adjust:exact}}
 .period-note{display:flex;justify-content:center;flex-wrap:wrap;gap:.1rem .65rem;text-align:center;margin-top:.35rem;font-size:.72rem}.slide-page:has(.cover-periods){padding-bottom:8.5rem}@media screen and (max-width:600px){.slide-page:has(.cover-periods){padding-bottom:0}}@media print{#print-deck .slide-page:has(.cover-periods){padding-bottom:26mm}.period-note{font-size:7pt}}.cover-dot-labels{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:end}.cover-dot-labels span{grid-row:1;line-height:1.25}.cover-dot-labels bdi{display:block}.cover-dot-labels span:first-child{grid-column:1;justify-self:start;text-align:right}.cover-dot-labels span:nth-child(2){grid-column:2/4;text-align:center}.cover-dot-labels span:nth-child(3){grid-column:4/6;text-align:center}.cover-dot-labels span:last-child{grid-column:5/7;justify-self:end;text-align:left}.slide-page:has(.cover-periods){padding-bottom:10.5rem}@media screen and (max-width:600px){.slide-page:has(.cover-periods){padding-bottom:0}.cover-dot-labels{font-size:.7rem}}@media print{#print-deck .slide-page:has(.cover-periods){padding-bottom:33mm}}
+.genetics-visuals{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:.6rem}.genetics-visuals img{display:block;width:100%;height:auto}.genetics-visuals>img:only-child{grid-column:1/-1}
 </style></head><body>
 <header class="site-header" dir="ltr"><div class="container nav-wrap"><a class="brand brand-identity" href="/" aria-label="AG academic homepage | الصفحة الأكاديمية الرئيسية">
         <img class="brand-logo" src="assets/brand/AG.svg" width="52" height="52" alt="AG Academic Ecosystem logo | شعار منظومة AG الأكاديمية">
@@ -188,7 +189,17 @@ async function setupDeck(lecture,rawKey){
    }
    if(art.credit){const source=document.createElement('a');source.href=art.src;source.textContent=art.credit;caption.append(source);
     if(art.license){const license=document.createElement('a');license.href=art.license;license.textContent=' ↗';license.setAttribute('aria-label','License');caption.append(license)}}
-   figure.append(image,caption);article.append(figure)
+   if(row[4]===lecture.ga.birth[4]){
+    const visuals=document.createElement('div'), cover=document.createElement('img'), book=document.createElement('a');
+    visuals.className='genetics-visuals';
+    book.href='https://www.informit.com/store/genetic-algorithms-in-search-optimization-and-machine-9780201157673';
+    cover.alt='غلاف كتاب ديفيد غولدبرغ | Genetic Algorithms in Search, Optimization, and Machine Learning (1989)';
+    cover.addEventListener('error',()=>book.remove(),{once:true});
+    cover.src='https://www.informit.com/ShowCover.aspx?isbn=0201157675';
+    book.append(cover);visuals.append(image,book);figure.append(visuals,caption);
+    const credit=document.createElement('span');credit.lang='en';credit.dir='ltr';credit.textContent='David E. Goldberg · Addison-Wesley · 1989';caption.append(credit);
+   }else{figure.append(image,caption)}
+   article.append(figure)
   }
   article.append(timelineStrip(row));return article
  }
