@@ -33,7 +33,14 @@ dialog::backdrop{background:rgba(2,8,15,.82);backdrop-filter:blur(7px)}
 .slide-page{position:relative;padding-bottom:5.5rem}
 .slide-page.illustrated,.slide-page.timeline-overview{padding-bottom:5.5rem}
 .era-strip{position:absolute;inset:auto 0 0;padding:.35rem max(1rem,4%) .6rem;border-top:1px solid #58727b;color:#e0f0f1;font:normal .78rem/1.25 Arial,Tahoma,sans-serif}
-.era-caption{display:flex;justify-content:center;gap:.8em;align-items:baseline;flex-wrap:wrap}.era-track{position:relative;height:2px;background:#82999e;margin:.6rem .15rem .35rem}.era-range,.era-dot{position:absolute;display:block}.era-range{height:3px;top:-.5px;background:#ffc675}.era-dot{top:50%;transform:translate(-50%,-50%);width:5px;height:5px;background:#9aadb0;border-radius:50%}.era-active{width:10px;height:10px;background:#ffc675;border:2px solid #422e16}.era-axis{position:relative;height:1.15em;color:inherit;font-size:.7rem}.era-axis span{position:absolute;transform:translateX(-50%)}.era-axis span:first-child{transform:none}.era-axis span:last-child{transform:translateX(-100%)}
+.era-caption{display:flex;justify-content:center;gap:.8em;align-items:baseline;flex-wrap:wrap}.era-track{position:relative;height:2px;background:#82999e;margin:.6rem .15rem .35rem}.era-range,.era-dot{position:absolute;display:block}.era-range{height:3px;top:-.5px;background:#ffc675}.era-dot{top:50%;transform:translate(-50%,-50%);width:5px;height:5px;background:#9aadb0;border-radius:50%}.era-active{width:10px;height:10px;background:#ffc675;border:2px solid #422e16}.era-axis{display:grid;grid-template-columns:repeat(28,minmax(0,1fr));align-items:center;direction:ltr;color:inherit;font-size:.7rem;line-height:1.45}
+.era-axis span{grid-row:1;justify-self:center;white-space:nowrap;width:max-content;overflow-wrap:normal;word-break:normal;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.era-axis span:first-child{grid-column:1 / 9;justify-self:start}
+.era-axis span:nth-child(2){grid-column:16 / 18}
+.era-axis span:nth-child(3){grid-column:20 / 22}
+.era-axis span:last-child{grid-column:25 / -1;justify-self:end}
+.era-caption bdi{max-width:100%;text-align:center}
+@media screen and (max-width:600px){.era-caption{flex-direction:column;align-items:center;gap:.15rem}.slide-page,.slide-page.illustrated,.slide-page.timeline-overview{padding-bottom:0}.slide-page .era-strip{position:static;grid-column:1/-1;align-self:stretch;margin-top:.5rem}}
 @media print{#print-deck .slide-page{padding-bottom:19mm}#print-deck .era-strip{color:#193540;padding:1mm 10mm 2mm;font-size:8pt;print-color-adjust:exact}#print-deck .era-axis{font-size:7pt}#print-deck .era-range,#print-deck .era-active{background:#a45d17}#print-deck .illustrated img{max-height:98mm}#print-deck .timeline-overview img{max-height:119mm}}
 </style></head><body>
 <header class="site-header" dir="ltr"><div class="container nav-wrap"><a class="brand brand-identity" href="/" aria-label="AG academic homepage | الصفحة الأكاديمية الرئيسية">
@@ -126,8 +133,8 @@ async function setupDeck(lecture,rawKey){
    const dot=document.createElement('i');dot.className='era-dot'+(i===Math.round(start)||i===end?' era-active':'');dot.style.left=i*100/14+'%';track.append(dot)
   }
   const axis=document.createElement('div');axis.className='era-axis';axis.dir='ltr';
-  for(const [at,label] of [[0,'آدم / Adam'],[8,'1206'],[10,'1956'],[14,'2050']]){
-   const mark=document.createElement('span');mark.textContent=label;mark.style.left=at*100/14+'%';axis.append(mark)
+  for(const label of ['آدم / Adam','1206','1956','2050']){
+   const mark=document.createElement('span');mark.textContent=label;axis.append(mark)
   }
   strip.append(caption,track,axis);return strip
  }
