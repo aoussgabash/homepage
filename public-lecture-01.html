@@ -258,7 +258,21 @@ async function setupDeck(lecture,rawKey){
   if(art){
    article.classList.add('illustrated');if(row[4]==='overview')article.classList.add('timeline-overview');
    const figure=document.createElement('figure'),image=document.createElement('img'),caption=document.createElement('figcaption');
-   image.src=art.image;image.alt=art.ar+' | '+art.en;
+   function germanFigureDates(src){
+   if(!/^data:image\/svg\+xml/i.test(src))return src;
+   try{
+    const comma=src.indexOf(','),header=src.slice(0,comma),payload=src.slice(comma+1);
+    const xml=/;base64/i.test(header)?new TextDecoder().decode(Uint8Array.from(atob(payload),c=>c.charCodeAt(0))):decodeURIComponent(payload);
+    const doc=new DOMParser().parseFromString(xml,'image/svg+xml');
+    if(doc.querySelector('parsererror'))return src;
+    for(const node of doc.querySelectorAll('text,tspan')){
+     for(const child of node.childNodes)if(child.nodeType===3)child.nodeValue=formatLectureDates(child.nodeValue);
+    }
+    return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(doc));
+   }catch{return src}
+  }
+  image.src=germanFigureDates(art.image);image.alt=art.ar+' | '+art.en;
+
    for(const [language,label] of [['ar',art.ar],['en',art.en]]){
     const line=document.createElement('span');line.lang=language;line.dir=language==='ar'?'rtl':'ltr';line.textContent=label;caption.append(line);
    }
