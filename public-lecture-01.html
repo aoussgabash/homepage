@@ -127,6 +127,13 @@ async function setupDeck(lecture,rawKey){
   edited[3]=edited[3].replace('The date 1300 BCE on the sketch is debated.','The historical dating of these events is disputed.').replace('whose historical birth year is uncertain','whose birth is commonly dated to c. 6–4 BCE');
   return edited
  });
+ // Remove presentation-minute allocations, not historical dates or timelines.
+ const stripSlideTiming=value=>value
+  .replace(/(?:\s*[|·•]\s*|\s*\n\s*|\s*)[（(\[]?\s*(?:(?:الزمن(?: المخصص)?|المدة(?: المخصصة)?|وقت العرض|Time(?: allocation)?|Duration|Timing)\s*[:：]?\s*)?(?:[0-9٠-٩]{1,2}\s*[-–—−]\s*[0-9٠-٩]{1,2}|[0-9٠-٩]{1,2})\s*(?:دقائق|دقيقة|دق(?:يقة)?\.?|minutes?|mins?\.?)\s*[）)\]]?\s*$/iu,'')
+  .replace(/(?:\s*[|·•]\s*|\s*\n\s*|\s+)(?:[（(\[]\s*)?(?:الزمن(?: المخصص)?|المدة(?: المخصصة)?|وقت العرض|Time(?: allocation)?|Duration|Timing)\s*[:：]?\s*[0-9٠-٩]{1,2}(?:\s*[-–—−]\s*[0-9٠-٩]{1,2})?\s*[）)\]]?\s*$/iu,'')
+  .replace(/(?:\s*[|·•]\s*|\s*\n\s*|\s+)[（(\[]?\s*(?:[0-9]|[1-3][0-9]|40)\s*[-–—−]\s*(?:[0-9]|[1-3][0-9]|40)\s*[）)\]]?\s*$/u,'')
+  .trimEnd();
+ slides=slides.map(row=>row.map((value,i)=>i<4?stripSlideTiming(value):value));
  if(key===timelineKey&&slides.length){
   const last=slides[slides.length-1].slice();
   const arQuote='«لن يحل الذكاء الاصطناعي محل البشر، ولكن البشر الذين يستخدمون الذكاء الاصطناعي سيحلون محل البشر الذين لا يستخدمونه».';
