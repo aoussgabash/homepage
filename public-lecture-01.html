@@ -113,6 +113,28 @@ async function setupDeck(lecture,rawKey){
   .replace(/(?:^|\r?\n)[^\S\r\n]*(?:minutes?|mins?\.?)(?:[^\S\r\n]*[:：.]?[^\S\r\n]*[0-9–—:-]*)?[^\S\r\n]*(?=\r?\n|$)/gimu,'')
   .replace(/(?:\s|^)(?:الدقائق|الدقيقة|دقائق|دقيقة|minutes?|mins?\.?)[\s:：.]*$/iu,'')
   .trimEnd();
+ // German date format for complete dates; preserve year-only and approximate dates.
+ function formatLectureDates(value){
+  const months=['january','february','march','april','may','june','july','august','september','october','november','december'];
+  const arMonths={'يناير':1,'كانون الثاني':1,'فبراير':2,'شباط':2,'مارس':3,'آذار':3,'ابريل':4,'أبريل':4,'نيسان':4,'مايو':5,'أيار':5,'يونيو':6,'حزيران':6,'يوليو':7,'تموز':7,'أغسطس':8,'اغسطس':8,'آب':8,'سبتمبر':9,'أيلول':9,'أكتوبر':10,'اكتوبر':10,'تشرين الأول':10,'نوفمبر':11,'تشرين الثاني':11,'ديسمبر':12,'كانون الأول':12};
+  const fmt=(d,m,y)=>{d=Number(d);m=Number(m);return d>=1&&d<=31&&m>=1&&m<=12?String(d).padStart(2,'0')+'.'+String(m).padStart(2,'0')+'.'+y:null};
+  const monthPattern=months.join('|');
+  let v=value.replace(/(?<!\d)(\d{4})[-/](\d{1,2})[-/](\d{1,2})(?!\d)/g,(all,y,m,d)=>fmt(d,m,y)||all)
+   .replace(/(?<!\d)(\d{1,2})[./-](\d{1,2})[./-](\d{4})(?!\d)/g,(all,d,m,y)=>fmt(d,m,y)||fmt(m,d,y)||all)
+   .replace(new RegExp('\\b('+monthPattern+')\\s+(\\d{1,2})(?:st|nd|rd|th)?[,]?\\s+(\\d{4})\\b','gi'),(all,m,d,y)=>fmt(d,months.indexOf(m.toLowerCase())+1,y)||all)
+   .replace(new RegExp('\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+('+monthPattern+')[,]?\\s+(\\d{4})\\b','gi'),(all,d,m,y)=>fmt(d,months.indexOf(m.toLowerCase())+1,y)||all)
+   .replace(new RegExp('(\\d{1,2})\\s+('+Object.keys(arMonths).join('|')+')\\s+(\\d{4})','gu'),(all,d,m,y)=>fmt(d,arMonths[m],y)||all);
+  return v.replace(/30\.09\.2022/g,'30.11.2022');
+ }
+ function lectureRowDates(row){
+  const next=row.map((v,i)=>i<4?formatLectureDates(v):v);
+  for(const i of [1,3]){
+   if(/ChatGPT|شات\\s*جي\\s*بي\\s*تي/i.test(next[i])&&!next[i].includes('30.11.2022')){
+    next[i]=next[i].replace(/(?:ChatGPT|شات\s*جي\s*بي\s*تي)(?:\s*[(（]?\s*2022[)）]?)?/i,match=>match.replace(/\s*[(（]?\s*2022[)）]?$/,'')+' (30.11.2022)');
+   }
+  }
+  return next;
+ }
  async function readDraft(key, fallback){
  let slides=fallback;
  try{
@@ -142,6 +164,7 @@ async function setupDeck(lecture,rawKey){
   return edited
  });
  slides=slides.map(row=>row.map((value,i)=>i<4?stripSlideTiming(value):value));
+ slides=slides.map(lectureRowDates);
  if(key===timelineKey&&slides.length){
   const last=slides[slides.length-1].slice();
   const arQuote='«لن يحل الذكاء الاصطناعي محل البشر، ولكن البشر الذين يستخدمون الذكاء الاصطناعي سيحلون محل البشر الذين لا يستخدمونه».';
@@ -228,6 +251,7 @@ async function setupDeck(lecture,rawKey){
   strip.append(caption,track,axis);return strip
  }
  function page(row){
+  row=lectureRowDates(row);
   const article=document.createElement('article');article.className='slide-page';
   ['ar','en'].forEach((lang,i)=>{const block=document.createElement('div');block.lang=lang;block.dir=i?'ltr':'rtl';const title=document.createElement('h2'),p=document.createElement('p');title.textContent=row[i*2];p.textContent=row[i*2+1];block.append(title,p);article.append(block)});
   const art=lecture.figures[row[4]];
