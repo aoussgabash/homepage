@@ -209,13 +209,38 @@ async function setupDeck(lecture,rawKey){
  const stripData={"iv": "g+vNx1k3h4bIFx0/", "data": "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"};
  const periodMap=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(stripData.iv)},cipher,bytes(stripData.data))));
  // Milestones are equally spaced so recent events stay legible.
- const years=[...new Set([...Object.values(periodMap).flatMap(period=>period.slice(0,2)),-1750,-1250,570,1907,1941,1943,1946,1947,1950,1965,1975,1983,2022])].sort((a,b)=>a-b);
+ const years=[...new Set([...Object.values(periodMap).flatMap(period=>period.slice(0,2)),-1996,-1571,570,1907,1941,1943,1946,1947,1950,1965,1975,1983,2022])].sort((a,b)=>a-b);
  const offset=year=>100*years.indexOf(year)/(years.length-1);
  const dateLabel=year=>year===-6?'c. 6–4 BCE':year<0?(([-2650,-270].includes(year)?'≈ ':'')+Math.abs(year)+' BCE'):String(year);
  function timelineStrip(row){
   const strip=document.createElement('footer');strip.className='era-strip';
   if(row[4]==='mechanism'){
-   const periods=[['آدم ← طوفان نوح','Adam to Noah’s flood','1700','1,700'],['طوفان نوح ← إبراهيم','Noah’s flood to Abraham','600','600'],['من إبراهيم إلى موسى، وبينهما يوسف','Abraham to Moses, with Joseph in between','500','500'],['موسى ← ميلاد عيسى','Moses to Jesus’ birth','1250','1,250'],['ميلاد عيسى ← ميلاد محمد ﷺ','Jesus’ birth to Muhammad’s birth','575','575'],['ميلاد محمد ﷺ ← عام 2050','Muhammad’s birth to 2050','1480','1,480']].map(([ar,en,n,m])=>[ar+' · '+n+' سنة تقريبا',en+' · approx. '+m+' years']);
+   const periods=[
+ [
+  "خلق آدم · 4004 ق.م.",
+  "Creation of Adam · 4004 BCE"
+ ],
+ [
+  "طوفان نوح · 2348 ق.م. · بعد 1656 سنة",
+  "Noah’s flood · 2348 BCE · 1656 years later"
+ ],
+ [
+  "مولد إبراهيم · 1996 ق.م. · بعد 352 سنة",
+  "Birth of Abraham · 1996 BCE · 352 years later"
+ ],
+ [
+  "مولد يوسف · 1745 ق.م. · بعد 251 سنة",
+  "Birth of Joseph · 1745 BCE · 251 years later"
+ ],
+ [
+  "مولد موسى · 1571 ق.م. · بعد 174 سنة",
+  "Birth of Moses · 1571 BCE · 174 years later"
+ ],
+ [
+  "مولد عيسى · 5 ق.م. · بعد 1566 سنة",
+  "Birth of Jesus · 5 BCE · 1566 years later"
+ ]
+];
    const list=document.createElement('ol');list.className='cover-periods prophet-spans';list.dir='rtl';
    for(const [ar,en] of periods){
     const item=document.createElement('li');
@@ -225,7 +250,7 @@ async function setupDeck(lecture,rawKey){
     list.append(item)
    }
    const note=document.createElement('small');note.className='period-note';
-   for(const [dir,label] of [['rtl','آدم والطوفان وفق حساب أوشر. نفترض لعصر إبراهيم نحو 1750 ق.م ولموسى نحو 1250 ق.م. من عصر إبراهيم إلى مولد محمد ﷺ نحو 2300 سنة.'],['ltr','Adam and the flood follow Ussher. Abraham c. 1750 BCE and Moses c. 1250 BCE are debated estimates. Abraham to Muhammad’s birth: about 2,300 years.']]){
+   for(const [dir,label] of [['rtl','من آدم إلى ميلاد عيسى عليهما السلام نحو 4000 سنة وفق حساب أوشر.'],['ltr','About 4000 years from Adam to the birth of Jesus in Ussher’s chronology.']]){
     const part=document.createElement('bdi');part.dir=dir;part.textContent=label;note.append(part)
    }
    const source=document.createElement('a');source.href='https://www.swartzentrover.com/cotor/e-books/christ/ussher/ussher_toc.htm';source.style.color='inherit';source.textContent='حوليات أوشر | Ussher’s Annals';note.append(source);
@@ -233,7 +258,7 @@ async function setupDeck(lecture,rawKey){
   }
   if(['craft','observation'].includes(row[4])){
    const caption=document.createElement('div');caption.className='era-caption';
-   const labels=row[4]==='craft'?['من آدم إلى طوفان نوح · 1700 سنة تقريبا وفق حساب أوشر التقليدي','Adam to Noah’s flood · approx. 1,700 years in Ussher’s biblical chronology']:['موسى عليه السلام · التاريخ مختلف عليه','Moses · historical dating disputed'];
+   const labels=row[4]==='craft'?['من آدم إلى طوفان نوح · 1656 سنة وفق حساب أوشر التقليدي','Adam to Noah’s flood · 1656 years in Ussher’s biblical chronology']:['مولد موسى · 1571 ق.م. وفق حساب أوشر','Birth of Moses · 1571 BCE in Ussher’s chronology'];
    for(const [i,label] of labels.entries()){const part=document.createElement('bdi');part.dir=i?'ltr':'rtl';part.textContent=label;caption.append(part)}
    strip.append(caption);return strip
   }
@@ -251,10 +276,10 @@ async function setupDeck(lecture,rawKey){
   range.style.left=position(end)+'%';range.style.width=(offset(end)-offset(start))+'%';track.append(range);
   for(const year of years){
    const dot=document.createElement('i');dot.className='era-dot'+(year===start||year===end?' era-active':'');
-   if(year===-1750){dot.title='إبراهيم عليه السلام · Abraham · c. 1750 BCE';dot.classList.add('abraham-mark')}dot.style.left=position(year)+'%';track.append(dot)
+   if(year===-1996){dot.title='إبراهيم عليه السلام · Abraham · 1996 BCE (Ussher)';dot.classList.add('abraham-mark')}dot.style.left=position(year)+'%';track.append(dot)
   }
   const joseph=document.createElement('i');joseph.className='era-dot joseph-sequence';
-  joseph.style.left=((position(-1750)+position(-1250))/2)+'%';
+  joseph.style.left=position(-1745)+'%';
   joseph.title='يوسف عليه السلام · موضع ترتيبي، التاريخ غير محدد | Joseph · sequence only, date unknown';
   track.append(joseph);
   const axis=document.createElement('div');axis.className='era-dates';axis.dir='ltr';
@@ -267,7 +292,7 @@ async function setupDeck(lecture,rawKey){
    axis.append(mark)
   }
   if(row[4]==='overview'){
-   const label=document.createElement('bdi');label.className='second-date';axis.classList.add('two-rows');label.style.left=position(-1750)+'%';label.style.transform='translateX(-85%)';label.textContent='إبراهيم · c. 1750 BCE';axis.append(label)
+   const label=document.createElement('bdi');label.className='second-date';axis.classList.add('two-rows');label.style.left=position(-1996)+'%';label.style.transform='translateX(-85%)';label.textContent='إبراهيم · 1996 BCE (Ussher)';axis.append(label)
   }
   track.title='محطات مرتبة زمنيا بمسافات تخطيطية | Milestones, not to scale';
   strip.append(caption,track,axis);return strip
