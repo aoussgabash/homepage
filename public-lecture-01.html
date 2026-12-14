@@ -368,6 +368,7 @@ async function setupDeck(lecture,rawKey){
 }
  function addScholarPortrait(article,key){
  const records={
+ inflow:['https://upload.wikimedia.org/wikipedia/commons/8/8e/%CE%9A%CF%84%CE%B7%CF%83%CE%AF%CE%B2%CE%B9%CE%BF%CF%82_-_Ktesibios.png','كتسيبيوس الإسكندري','Ctesibius of Alexandria','رسم تخيلي لفنان مجهول','Imagined portrait by an unknown artist','Wikimedia Commons','US'],
  algebra:['https://upload.wikimedia.org/wikipedia/commons/d/dd/Al-Khwarizmi_portrait.jpg','محمد بن موسى الخوارزمي','Al-Khwarizmi','رسم تخيلي عن طابع سوفيتي','Imagined portrait based on a Soviet stamp','Michel Bakni'],
  elephant:['https://upload.wikimedia.org/wikipedia/commons/0/0b/Ismail_al_jazari.jpg','بديع الزمان الجزري','Al-Jazari','رسم تخيلي حديث','Modern artistic interpretation','Fahads1982'],
  volta:['https://upload.wikimedia.org/wikipedia/commons/6/68/Alessandro_volta2.jpg','ألساندرو فولتا','Alessandro Volta','رسم منشور عام 1920','Practical Physics, 1920','Millikan & Gale','PD'],
@@ -387,7 +388,7 @@ async function setupDeck(lecture,rawKey){
  img.referrerPolicy='no-referrer';
  img.onerror=()=>{photo.href=source;photo.textContent='عرض الصورة | View image'};
  img.src=url;photo.append(img);
- credits.append(link(source,credit),' · ',pd?'Public domain':link('https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 4.0'));
+ credits.append(link(source,credit),' · ',pd==='US'?'Public domain (US)':pd?'Public domain':link('https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 4.0'));
  info.append(el('strong',ar,'rtl'),el('strong',en,'ltr'),el('div',arNote,'rtl'),el('div',enNote,'ltr'),credits);
  panel.append(photo,info);fig.prepend(panel)
 }
