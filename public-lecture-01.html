@@ -116,7 +116,7 @@ if(!savedStudioKey)document.getElementById('login').showModal();
 <section id="library" class="project-card" hidden></section><section id="deck" aria-label="عرض الشرائح" hidden>
 <div id="slide" aria-live="polite"></div>
 <nav id="deck-nav" aria-label="التنقل بين الشرائح"><button id="prev-slide">السابقة</button><span id="slide-count"></span><button id="next-slide">التالية</button><button id="full-slide">ملء الشاشة</button></nav>
-<div class="deck-tools"><button id="edit-slide">تعديل الشريحة</button><button id="add-slide">إضافة شريحة</button><button id="export-slides">PDF للعرض بملء الشاشة</button><button id="print-slides">طباعة PDF بنص قابل للبحث</button></div>
+<div class="deck-tools"><button id="export-slides">تحميل PDF الثابت للعرض بملء الشاشة</button><span id="fixed-status" role="status">النسخة المنشورة · 29 صفحة · 8.3 MB</span></div><div class="deck-tools"><button id="edit-slide">تعديل الشريحة</button><button id="add-slide">إضافة شريحة</button><button id="draft-pdf">تصدير المسودة من المتصفح</button><button id="print-slides">طباعة PDF بنص قابل للبحث</button></div>
 <form id="slide-form" hidden><p>تحفظ تعديلاتك مشفرة في هذا المتصفح. للتقديم دون إنترنت، احفظ نسخة PDF بعد الانتهاء.</p>
 <label>العنوان بالعربية<input id="ar-title" maxlength="120" required dir="rtl"></label><label>النص بالعربية<textarea id="ar-body" maxlength="450" rows="4" dir="rtl"></textarea></label>
 <label>العنوان بالإنكليزية<input id="en-title" maxlength="140" required dir="ltr"></label><label>النص بالإنكليزية<textarea id="en-body" maxlength="500" rows="4" dir="ltr"></textarea></label>
@@ -915,7 +915,33 @@ function page(row){
  add('trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n');
  return new Blob(chunks,{type:'application/pdf'});
 }
-const showPDF=byId('export-slides');
+const fixed=byId('export-slides'),statusPDF=byId('fixed-status');
+let fixedURL;
+fixed.onclick=async()=>{
+ fixed.disabled=true;
+ try{
+  if(!fixedURL){
+   statusPDF.textContent='جار تحميل النسخة المنشورة والتحقق منها…';
+   const response=await fetch('assets/lectures/al-jazari-a9971c9d.pdf.enc');
+   if(!response.ok)throw Error('Missing published file');
+   const encoded=await response.text();
+   if(encoded.length!==11008260)throw Error('Incomplete file');
+   const binary=atob(encoded),packed=new Uint8Array(binary.length);
+   for(let i=0;i<binary.length;i++)packed[i]=binary.charCodeAt(i);
+   const payload=await crypto.subtle.decrypt({name:'AES-GCM',iv:packed.subarray(0,12)},cipher,packed.subarray(12));
+   const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',payload)),x=>x.toString(16).padStart(2,'0')).join('');
+   if(digest!=='a9971c9d92ecb9d974b12e1e832271b556351163073b04106e75bc0311d88662')throw Error('Unexpected version');
+   fixedURL=URL.createObjectURL(new Blob([payload],{type:'application/pdf'}));
+  }
+  const link=document.createElement('a');
+  link.href=fixedURL;link.download='Al-Jazari-Full-HD.pdf';
+  link.textContent='تحميل النسخة المتحقق منها مجددا';link.style.color='inherit';
+  statusPDF.replaceChildren(link);link.click();
+ }catch(err){
+  statusPDF.textContent='تعذر تحميل النسخة الثابتة أو التحقق منها. تحقق من الاتصال وأعد المحاولة.';
+ }finally{fixed.disabled=false}
+};
+const showPDF=byId('draft-pdf');
 showPDF.onclick=async()=>{
  const title=showPDF.textContent;
  showPDF.disabled=true;
