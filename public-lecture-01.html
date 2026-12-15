@@ -180,7 +180,7 @@ if(!savedStudioKey)document.getElementById('login').showModal();
 <section id="library" class="project-card" hidden></section><section id="deck" aria-label="عرض الشرائح" hidden>
 <div id="slide" aria-live="polite"></div>
 <nav id="deck-nav" aria-label="التنقل بين الشرائح"><button id="prev-slide">السابقة</button><span id="slide-count"></span><button id="next-slide">التالية</button><button id="full-slide">ملء الشاشة</button></nav>
-<div class="deck-tools"><button id="export-slides">تحميل PDF الثابت للعرض بملء الشاشة</button><span id="fixed-status" role="status">النسخة المنشورة · 20 صفحة · 7.1 MB</span></div><div class="deck-tools"><button id="edit-slide">تعديل الشريحة</button><button id="add-slide">إضافة شريحة</button><button id="draft-pdf">تصدير المسودة من المتصفح</button><button id="print-slides">طباعة PDF بنص قابل للبحث</button></div>
+<div class="deck-tools"><button id="export-slides">تحميل PDF الثابت للعرض بملء الشاشة</button><span id="fixed-status" role="status">النسخة المنشورة · 20 صفحة · 7.2 MB</span></div><div class="deck-tools"><button id="edit-slide">تعديل الشريحة</button><button id="add-slide">إضافة شريحة</button><button id="draft-pdf">تصدير المسودة من المتصفح</button><button id="print-slides">طباعة PDF بنص قابل للبحث</button></div>
 <form id="slide-form" hidden><p>تحفظ تعديلاتك مشفرة في هذا المتصفح. للتقديم دون إنترنت، احفظ نسخة PDF بعد الانتهاء.</p>
 <label>العنوان بالعربية<input id="ar-title" maxlength="120" required dir="rtl"></label><label>النص بالعربية<textarea id="ar-body" maxlength="450" rows="4" dir="rtl"></textarea></label>
 <label>العنوان بالإنكليزية<input id="en-title" maxlength="140" required dir="ltr"></label><label>النص بالإنكليزية<textarea id="en-body" maxlength="500" rows="4" dir="ltr"></textarea></label>
@@ -853,6 +853,12 @@ if(key==='gabash-path'){
  source('A. Gabash & P. Li · IEEE EEEIC 2014','https://doi.org/10.1109/EEEIC.2014.6835879')
  }else if(key==='ai-agents'){
   chain(body,[['2022','صياغة جواب','ChatGPT'],['2025','مراجعة خطوات الحل','DeepSeek-R1'],['2026','تخطيط بمساعدة أدوات','Grid agents review']]);
+  const visit=el(body,'div','rsIntro visitHangzhou');
+  visit.style.borderInlineStart='4px solid #159c93';
+  visit.style.paddingInlineStart='12px';
+  el(visit,'div','','يقع مقر شركة DeepSeek في هانغتشو بالصين. وفي عام 2017 زرت جامعة تشجيانغ في المدينة نفسها بصفتي باحثا زائرا ضمن برنامج DAAD.','rtl');
+  el(visit,'div','','DeepSeek is based in Hangzhou, China. In 2017, I was a visiting researcher at Zhejiang University in the same city through a DAAD program.','ltr');
+  source('DeepSeek · Hangzhou','https://cdn.deepseek.com/policies/DeepSeek_Template_for_the_Public_Summary_of_Training_Content_for_GeneralPurpose_AI_model.pdf');
   intro(body);
   const flow=el(body,'div','rsFlow','','ltr');
   const icons=['<path d="M5 5v38h50M8 32l11-12 9 6L40 9l13 10"/>','<rect x="7" y="12" width="43" height="26" rx="3"/><path d="M51 20h4v10h-4M15 19v12m9-12v12m9-12v12"/>','<path d="M5 42h50M10 40V26h9v14m7 0V9h9v31m7 0V19h9v21"/>','<circle cx="30" cy="24" r="20"/><path d="M19 24l8 8 15-17"/>'];
@@ -1074,15 +1080,15 @@ fixed.onclick=async()=>{
  try{
   if(!fixedURL){
    statusPDF.textContent='جار تحميل النسخة المنشورة والتحقق منها…';
-   const response=await fetch('assets/lectures/al-jazari-a6e9952c.pdf.enc');
+   const response=await fetch('assets/lectures/al-jazari-83c1b679.pdf.enc');
    if(!response.ok)throw Error('Missing published file');
    const encoded=await response.text();
-   if(encoded.length!==9513576)throw Error('Incomplete file');
+   if(encoded.length!==9617680)throw Error('Incomplete file');
    const binary=atob(encoded),packed=new Uint8Array(binary.length);
    for(let i=0;i<binary.length;i++)packed[i]=binary.charCodeAt(i);
    const payload=await crypto.subtle.decrypt({name:'AES-GCM',iv:packed.subarray(0,12)},cipher,packed.subarray(12));
    const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',payload)),x=>x.toString(16).padStart(2,'0')).join('');
-   if(digest!=='a6e9952cb0190a6a11c04e4d3b613a3311a13b166763793a9c122c378c65860f')throw Error('Unexpected version');
+   if(digest!=='83c1b6792a63df398463c8ccfa8b020fec4e4e190efab4983c1b977cf8efcbc6')throw Error('Unexpected version');
    fixedURL=URL.createObjectURL(new Blob([payload],{type:'application/pdf'}));
   }
   const link=document.createElement('a');
