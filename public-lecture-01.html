@@ -100,7 +100,7 @@ if(!savedStudioKey)document.getElementById('login').showModal();
 <section id="library" class="project-card" hidden></section><section id="deck" aria-label="عرض الشرائح" hidden>
 <div id="slide" aria-live="polite"></div>
 <nav id="deck-nav" aria-label="التنقل بين الشرائح"><button id="prev-slide">السابقة</button><span id="slide-count"></span><button id="next-slide">التالية</button><button id="full-slide">ملء الشاشة</button></nav>
-<div class="deck-tools"><button id="edit-slide">تعديل الشريحة</button><button id="add-slide">إضافة شريحة</button><button id="export-slides">تصدير العرض كاملا إلى PDF</button></div>
+<div class="deck-tools"><button id="edit-slide">تعديل الشريحة</button><button id="add-slide">إضافة شريحة</button><button id="export-slides">PDF للعرض بملء الشاشة</button><button id="print-slides">طباعة PDF بنص قابل للبحث</button></div>
 <form id="slide-form" hidden><p>تحفظ تعديلاتك مشفرة في هذا المتصفح. للتقديم دون إنترنت، احفظ نسخة PDF بعد الانتهاء.</p>
 <label>العنوان بالعربية<input id="ar-title" maxlength="120" required dir="rtl"></label><label>النص بالعربية<textarea id="ar-body" maxlength="450" rows="4" dir="rtl"></textarea></label>
 <label>العنوان بالإنكليزية<input id="en-title" maxlength="140" required dir="ltr"></label><label>النص بالإنكليزية<textarea id="en-body" maxlength="500" rows="4" dir="ltr"></textarea></label>
@@ -790,7 +790,55 @@ function page(row){
  function move(n){if(!form.hidden)return;current=Math.max(0,Math.min(slides.length-1,current+n));render()}
  byId('prev-slide').onclick=()=>move(-1);byId('next-slide').onclick=()=>move(1);
  byId('edit-slide').onclick=()=>edit(false);byId('add-slide').onclick=()=>edit(true);byId('cancel-edit').onclick=()=>form.hidden=true;
- byId('export-slides').onclick=async()=>{await Promise.allSettled(Array.from(byId('print-deck').querySelectorAll('img'),img=>img.readyForPrint||img.decode()));await document.fonts.ready;window.print()};
+ function presentationPDF(images){
+ const chunks=[],offsets=[0],utf=new TextEncoder();let pos=0;
+ function add(x){const b=typeof x==='string'?utf.encode(x):x;chunks.push(b);pos+=b.length}
+ function obj(n,txt,data){offsets[n]=pos;add(n+' 0 obj\n'+txt);if(data){add('\nstream\n');add(data);add('\nendstream')}add('\nendobj\n')}
+ add('%PDF-1.4\n%âãÏÓ\n');
+ obj(1,'<< /Type /Catalog /Pages 2 0 R /PageMode /FullScreen /PageLayout /SinglePage >>');
+ obj(2,'<< /Type /Pages /Count '+images.length+' /Kids ['+images.map((_,i)=>(3+i*3)+' 0 R').join(' ')+'] >>');
+ images.forEach((jpg,i)=>{
+  const n=3+i*3,cmd=utf.encode('q 960 0 0 540 0 0 cm /Slide Do Q');
+  obj(n,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 960 540] /Resources << /XObject << /Slide '+(n+1)+' 0 R >> >> /Contents '+(n+2)+' 0 R >>');
+  obj(n+1,'<< /Type /XObject /Subtype /Image /Width 2560 /Height 1440 /BitsPerComponent 8 /ColorSpace /DeviceRGB /Filter /DCTDecode /Length '+jpg.length+' >>',jpg);
+  obj(n+2,'<< /Length '+cmd.length+' >>',cmd);
+ });
+ const start=pos;
+ add('xref\n0 '+offsets.length+'\n0000000000 65535 f \n');
+ offsets.slice(1).forEach(o=>add(String(o).padStart(10,'0')+' 00000 n \n'));
+ add('trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n');
+ return new Blob(chunks,{type:'application/pdf'});
+}
+const showPDF=byId('export-slides');
+showPDF.onclick=async()=>{
+ const title=showPDF.textContent;
+ showPDF.disabled=true;
+ try{
+  const pages=Array.from(byId('print-deck').children),images=[];
+  const css=Array.from(document.querySelectorAll('style')).flatMap(s=>Array.from(s.sheet?.cssRules||[])).map(rule=>rule.type===4?(rule.conditionText==='print'?Array.from(rule.cssRules,r=>r.cssText).join(''):''):rule.cssText).join('\n');
+  const canvas=document.createElement('canvas');canvas.width=2560;canvas.height=1440;
+  const ctx=canvas.getContext('2d',{alpha:false});
+  for(const page of pages){
+   showPDF.textContent='تجهيز صفحة '+(images.length+1)+' / '+pages.length;
+   await Promise.all([...page.querySelectorAll('img')].map(img=>img.readyForPrint||img.decode()));
+   const root=document.createElement('div');root.dir='rtl';root.lang='ar';root.id='print-deck';
+   const style=document.createElement('style');style.textContent=css+'\n*{box-sizing:border-box} #print-deck{font-family:Arial,sans-serif;line-height:1.35} #print-deck .slide-page{margin:0!important;overflow:hidden} #print-deck .slide-page.presenterCover{background:#10273d;color:white} #print-deck .syFlags *:not(.syFlags svg *){color:#12354a} #print-deck .syFlags .syEra,#print-deck .syFlags .syYears{color:#8e4600} #print-deck .syFlags .syLine{height:6mm} #print-deck .syFlags .syItem{padding:1.2mm 0}';
+   root.append(style,page.cloneNode(true));
+   const svg='<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1440" viewBox="0 0 1209.45 680.315"><foreignObject width="1210" height="681">'+new XMLSerializer().serializeToString(root)+'</foreignObject></svg>';
+   const shot=new Image();
+   shot.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+   await shot.decode();
+   if(!shot.naturalWidth)throw Error("Slide rendering failed");
+   ctx.fillStyle='#fff';ctx.fillRect(0,0,2560,1440);ctx.drawImage(shot,0,0);
+   const jpg=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.95));
+   if(!jpg||jpg.size<18000)throw Error('Empty page');
+   images.push(new Uint8Array(await jpg.arrayBuffer()));
+  }
+  const link=document.createElement('a');link.download='Al-Jazari-Fullscreen.pdf';link.href=URL.createObjectURL(presentationPDF(images));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),120000);
+ }catch(e){console.error(e);alert('تعذر تجهيز نسخة العرض. جرب متصفح Chrome أو استخدم خيار الطباعة.')}
+ finally{showPDF.textContent=title;showPDF.disabled=false}
+};
+byId('print-slides').onclick=async()=>{await Promise.allSettled(Array.from(byId('print-deck').querySelectorAll('img'),img=>img.readyForPrint||img.decode()));await document.fonts.ready;window.print()};
  const full=byId('full-slide');full.hidden=!document.fullscreenEnabled;
  full.onclick=()=>document.fullscreenElement?document.exitFullscreen():byId('deck').requestFullscreen();
  document.addEventListener('keydown',e=>{if(document.fullscreenElement&&form.hidden&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(e.key==='ArrowLeft'?1:-1)}});
