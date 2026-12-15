@@ -144,6 +144,17 @@ dialog::backdrop{background:rgba(2,8,15,.82);backdrop-filter:blur(7px)}
  .syFlags .syItem .syScience{align-self:center}
  }
 }
+</style><style>
+@media screen and (min-width:981px){
+#deck:fullscreen .syFlags .syStory{font-size:clamp(15px,1.22vw,21px);line-height:1.42}
+#deck:fullscreen .syFlags .syStory.syEn{font-size:clamp(14px,1.06vw,18px)}
+#deck:fullscreen .syFlags .syNav{margin:6px 0}
+#deck:fullscreen .syFlags .syItem .syScience{max-width:min(18rem,32vh)}
+#deck:fullscreen .syFlags .syItem{padding:7px 0}
+#deck:fullscreen .syFlags{min-height:0;padding:8px 12px}
+#deck:fullscreen .syFlags .syGrid{margin:6px 0}
+#deck:fullscreen #deck-nav{margin:0 0 6px}
+}
 </style></head><body>
 <header class="site-header" dir="ltr"><div class="container nav-wrap"><a class="brand brand-identity" href="/" aria-label="AG academic homepage | الصفحة الأكاديمية الرئيسية">
         <img class="brand-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMzAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+Cjx0aXRsZSBpZD0idGl0bGUiPkFHPC90aXRsZT4KPGRlc2MgaWQ9ImRlc2MiPlNpbXBsaWZpZWQgQUcgbWFzdGVyIGxvZ28gd2l0aCB0d28gY2lyY3VsYXIgcmluZ3MuPC9kZXNjPgo8ZGVmcz4KICA8bGluZWFyR3JhZGllbnQgaWQ9ImJsdWUiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgIDxzdG9wIHN0b3AtY29sb3I9IiMzOGJkZjgiLz4KICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzI1NjNlYiIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJnb2xkIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICA8c3RvcCBzdG9wLWNvbG9yPSIjZmRlNjhhIi8+CiAgICA8c3RvcCBvZmZzZXQ9Ii41IiBzdG9wLWNvbG9yPSIjZmJiZjI0Ii8+CiAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNkOTc3MDYiLz4KICA8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+CjxyZWN0IHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiByeD0iMzYiIGZpbGw9IiMwNzExMWYiLz4KPGNpcmNsZSBjeD0iMTUwIiBjeT0iMTUwIiByPSIxMDgiIGZpbGw9IiMwYjFjMzEiIHN0cm9rZT0iIzM4YmRmOCIgc3Ryb2tlLXdpZHRoPSI1Ii8+CjxjaXJjbGUgY3g9IjE1MCIgY3k9IjE1MCIgcj0iOTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZiYmYyNCIgc3Ryb2tlLXdpZHRoPSI0Ii8+Cjx0ZXh0IHg9IjcyIiB5PSIxOTEiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMjYiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9InVybCgjZ29sZCkiPkE8L3RleHQ+Cjx0ZXh0IHg9IjE0NSIgeT0iMTkxIiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTI2IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSJ1cmwoI2JsdWUpIj5HPC90ZXh0Pgo8L3N2Zz4=" width="52" height="52" alt="AG Academic Ecosystem logo | شعار منظومة AG الأكاديمية">
@@ -605,7 +616,11 @@ function flagsPage(row,part=0){
   const nav=el('nav','syNav');nav.setAttribute('aria-label','عرض الحقب بالتتابع');
   const label=el('span','syStatus');label.setAttribute('aria-live','polite');
   const items=Array.from(grid.children);
+  let activeRow=0;
   function select(index){
+   activeRow=index;
+   byId('prev-slide').textContent=index>0?'السطر السابق':'الشريحة السابقة';
+   byId('next-slide').textContent=index>=0&&index<4?'السطر التالي':'الشريحة التالية';
    items.forEach((card,i)=>card.hidden=index>=0&&Math.floor(i/3)!==index);
    Array.from(nav.querySelectorAll('button')).forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===index+1)));
    label.textContent=index<0?'من اليمين إلى اليسار، ثم السطر التالي':'السطر '+(index+1)+' من 5';
@@ -614,7 +629,14 @@ function flagsPage(row,part=0){
    const btn=el('button','',n<0?'جميع الحقب':'⁦'+(n*3+1)+'–'+(n*3+3)+'⁩');
    btn.type='button';btn.onclick=()=>select(n);nav.append(btn);
   }
-  nav.append(label);grid.before(nav);select(-1);
+  nav.append(label);grid.before(nav);
+  a.stepRow=delta=>{
+   const target=activeRow+delta;
+   if(activeRow<0||target<0||target>4)return false;
+   select(target);return true;
+  };
+  a.lastRow=()=>select(4);
+  select(0);
  }
  a.append(el('small','syNote','يمثل العلم الفرنسي سلطة الاحتلال أثناء التقسيم، وكانت للأقاليم رايات مختلفة.'));
  return a
@@ -995,13 +1017,22 @@ function page(row){
   return article
  }
  function render(){
+  byId("prev-slide").textContent="السابقة";byId("next-slide").textContent="التالية";
   byId('edit-slide').hidden=['sy-flags','sy-universities'].includes(slides[current][4]);byId('add-slide').hidden=draftKey===energyKey;
   byId('slide').replaceChildren(page(slides[current]));byId('slide-count').textContent=(current+1)+' / '+slides.length;
   byId('prev-slide').disabled=current===0;byId('next-slide').disabled=current===slides.length-1;
   byId('print-deck').replaceChildren(...slides.flatMap(r=>r[4]==='sy-flags'?[flagsPage(withScholarYears(r),1),flagsPage(withScholarYears(r),2)]:[page(r)]))
  }
  function edit(newSlide){adding=newSlide;fields.forEach((f,i)=>f.value=newSlide?'':slides[current][i]);form.hidden=false;byId('save-error').textContent='';fields[0].focus()}
- function move(n){if(!form.hidden)return;current=Math.max(0,Math.min(slides.length-1,current+n));render()}
+ function move(n){
+  if(!form.hidden)return;
+  const container=byId('slide'),deck=byId('deck');
+  if(!container.firstElementChild?.stepRow?.(n)){
+   current=Math.max(0,Math.min(slides.length-1,current+n));render();
+   if(n<0)container.firstElementChild?.lastRow?.();
+  }
+  if(document.fullscreenElement===deck)deck.scrollTop=0;
+ }
  byId('prev-slide').onclick=()=>move(-1);byId('next-slide').onclick=()=>move(1);
  byId('edit-slide').onclick=()=>edit(false);byId('add-slide').onclick=()=>edit(true);byId('cancel-edit').onclick=()=>form.hidden=true;
  function presentationPDF(images){
