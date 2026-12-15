@@ -114,6 +114,36 @@ dialog::backdrop{background:rgba(2,8,15,.82);backdrop-filter:blur(7px)}
 .operatorTable th{background:var(--panel)}.operatorTable .focusYear{font-weight:bold;background:#ffdd93;color:#152e43}
 @media print{#print-deck .slide-page.research.two-grids{padding:4mm 9mm;gap:9px;font-size:19px;line-height:1.25}#print-deck .two-grids .rsBody{gap:7px}#print-deck .two-grids .rsRefs{font-size:13px}#print-deck .two-grids .journeyMap{height:293px}#print-deck .two-grids .deTSO{width:239px}#print-deck .two-grids .syGrid2017{width:297px}}
 @media screen and (max-width:830px){.two-grids .journey{grid-template-columns:1fr}.operatorTable,.operatorTable tr{display:block}.operatorTable tr{display:grid;grid-template-columns:repeat(12,1fr)}.two-grids .operatorTable{display:grid;grid-template-columns:1fr 1fr 1fr}.two-grids .operatorTable tr{display:flex;flex-direction:column}.operatorTable th,.operatorTable td{font-size:13px;line-height:22px;white-space:nowrap;padding:1px}}
+</style><style>
+.syFlags .syGrid{direction:rtl;grid-auto-flow:row;align-items:stretch}
+.syFlags .syItem[hidden]{display:none}
+.syFlags .syLine{position:relative;min-height:34px;gap:6px}
+.syFlags .syRange{direction:ltr;white-space:nowrap;font-size:clamp(12px,1.22vw,16px)}
+.syFlags .syNumber{display:grid;place-items:center;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:32px;height:32px;box-sizing:border-box;border-radius:50%;color:#0a2638;background:#84e4d8;font:700 19px/1 Arial,sans-serif;direction:ltr}
+.syFlags .syNav{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0}
+#deck .syNav button{font:600 16px Arial;min-height:38px;direction:rtl}
+#deck .syNav button[aria-pressed=true]{background:#86e4d7;color:#10273d}
+.syStatus{font-size:.9rem;color:#c5dcea;margin-inline-start:auto}
+@media screen{.syFlags .syEra{text-align:center}.syFlags .syEra.syEn{min-height:2.5em}.syFlags .syItem{border-top:2px solid #65bbb5}.syFlags .syLine svg{width:30px;height:20px}.syFlags .syLine{container-type:inline-size}.syFlags .syRange{font-size:clamp(11px,4.2cqi,16px)}.syFlags .syNumber{height:clamp(24px,10cqi,34px);width:clamp(24px,10cqi,34px)}}
+@media screen and (min-width:561px) and (max-width:980px){.syFlags .syGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media screen and (max-width:560px){.syFlags .syGrid{grid-template-columns:1fr}.syFlags .syEra.syEn{min-height:0}.syStatus{display:none}}
+@media print{#print-deck .syFlags .syGrid{grid-template-columns:repeat(3,minmax(0,1fr));direction:rtl;grid-auto-flow:row}
+#print-deck .syFlags .syLine{min-height:0;position:relative}
+#print-deck .syFlags .syRange{font-size:9pt}
+#print-deck .syFlags .syLine .syNumber{width:6.5mm;height:6.5mm;border:1.6px solid #006f70;background:#e2f6f3!important;color:#005456!important;font:700 11.5pt/1 Arial;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+#print-deck .syFlags .syEra{padding-left:0}
+#print-deck .syFlags .syEra.syEn{text-align:left}
+#print-deck .syFlags .syStory{margin-top:1mm}
+#print-deck .syFlags .syItem{border-top:1.5px solid #568888}
+}
+@supports (grid-template-rows:subgrid){
+ @media screen and (min-width:561px){
+ .syFlags .syGrid{row-gap:5px}
+ .syFlags .syGrid .syItem:not([hidden]){display:grid;grid-template-rows:subgrid;grid-row:span 6;align-items:start}
+ .syFlags .syEra.syEn{min-height:0}
+ .syFlags .syItem .syScience{align-self:center}
+ }
+}
 </style></head><body>
 <header class="site-header" dir="ltr"><div class="container nav-wrap"><a class="brand brand-identity" href="/" aria-label="AG academic homepage | الصفحة الأكاديمية الرئيسية">
         <img class="brand-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMzAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+Cjx0aXRsZSBpZD0idGl0bGUiPkFHPC90aXRsZT4KPGRlc2MgaWQ9ImRlc2MiPlNpbXBsaWZpZWQgQUcgbWFzdGVyIGxvZ28gd2l0aCB0d28gY2lyY3VsYXIgcmluZ3MuPC9kZXNjPgo8ZGVmcz4KICA8bGluZWFyR3JhZGllbnQgaWQ9ImJsdWUiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgIDxzdG9wIHN0b3AtY29sb3I9IiMzOGJkZjgiLz4KICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzI1NjNlYiIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJnb2xkIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICA8c3RvcCBzdG9wLWNvbG9yPSIjZmRlNjhhIi8+CiAgICA8c3RvcCBvZmZzZXQ9Ii41IiBzdG9wLWNvbG9yPSIjZmJiZjI0Ii8+CiAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNkOTc3MDYiLz4KICA8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+CjxyZWN0IHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiByeD0iMzYiIGZpbGw9IiMwNzExMWYiLz4KPGNpcmNsZSBjeD0iMTUwIiBjeT0iMTUwIiByPSIxMDgiIGZpbGw9IiMwYjFjMzEiIHN0cm9rZT0iIzM4YmRmOCIgc3Ryb2tlLXdpZHRoPSI1Ii8+CjxjaXJjbGUgY3g9IjE1MCIgY3k9IjE1MCIgcj0iOTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZiYmYyNCIgc3Ryb2tlLXdpZHRoPSI0Ii8+Cjx0ZXh0IHg9IjcyIiB5PSIxOTEiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMjYiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9InVybCgjZ29sZCkiPkE8L3RleHQ+Cjx0ZXh0IHg9IjE0NSIgeT0iMTkxIiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTI2IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSJ1cmwoI2JsdWUpIj5HPC90ZXh0Pgo8L3N2Zz4=" width="52" height="52" alt="AG Academic Ecosystem logo | شعار منظومة AG الأكاديمية">
@@ -134,7 +164,7 @@ if(!savedStudioKey)document.getElementById('login').showModal();
 <section id="library" class="project-card" hidden></section><section id="deck" aria-label="عرض الشرائح" hidden>
 <div id="slide" aria-live="polite"></div>
 <nav id="deck-nav" aria-label="التنقل بين الشرائح"><button id="prev-slide">السابقة</button><span id="slide-count"></span><button id="next-slide">التالية</button><button id="full-slide">ملء الشاشة</button></nav>
-<div class="deck-tools"><button id="export-slides">تحميل PDF الثابت للعرض بملء الشاشة</button><span id="fixed-status" role="status">النسخة المنشورة · 20 صفحة · 6.9 MB</span></div><div class="deck-tools"><button id="edit-slide">تعديل الشريحة</button><button id="add-slide">إضافة شريحة</button><button id="draft-pdf">تصدير المسودة من المتصفح</button><button id="print-slides">طباعة PDF بنص قابل للبحث</button></div>
+<div class="deck-tools"><button id="export-slides">تحميل PDF الثابت للعرض بملء الشاشة</button><span id="fixed-status" role="status">النسخة المنشورة · 20 صفحة · 7.1 MB</span></div><div class="deck-tools"><button id="edit-slide">تعديل الشريحة</button><button id="add-slide">إضافة شريحة</button><button id="draft-pdf">تصدير المسودة من المتصفح</button><button id="print-slides">طباعة PDF بنص قابل للبحث</button></div>
 <form id="slide-form" hidden><p>تحفظ تعديلاتك مشفرة في هذا المتصفح. للتقديم دون إنترنت، احفظ نسخة PDF بعد الانتهاء.</p>
 <label>العنوان بالعربية<input id="ar-title" maxlength="120" required dir="rtl"></label><label>النص بالعربية<textarea id="ar-body" maxlength="450" rows="4" dir="rtl"></textarea></label>
 <label>العنوان بالإنكليزية<input id="en-title" maxlength="140" required dir="ltr"></label><label>النص بالإنكليزية<textarea id="en-body" maxlength="500" rows="4" dir="ltr"></textarea></label>
@@ -562,7 +592,8 @@ function flagsPage(row,part=0){
  const marks=[1907,1919,1920,1921,1928,1941,1947,1958,1962,1965,1971,1975,1986,2022,2025];
  dates.forEach((d,i)=>{
  if((part===1&&i>=9)||(part===2&&i<9))return;
- const box=el('section','syItem'),line=el('div','syLine');line.innerHTML=flag('oakfmiiuitthuii'[i]);line.append(el('bdi','',d));box.append(line);
+ const box=el('section','syItem'),line=el('div','syLine');line.innerHTML=flag('oakfmiiuitthuii'[i]);line.append(el('bdi','syRange',d),el('bdi','syNumber',String(i+1)));box.append(line);
+ box.setAttribute('aria-label','الحقبة '+(i+1)+' · '+d);
  const [era,science]=ar[i].split(' · '),[eraEn,sciEn]=en[i].split(' · ');
  const pair=(arText,enText,cls)=>{const a=el('div',cls,arText),b=el('div',cls+' syEn',enText);b.dir='ltr';box.append(a,b)};
  pair(era,eraEn,'syEra');
@@ -570,6 +601,21 @@ function flagsPage(row,part=0){
  pair(science,sciEn,'syStory');
  grid.append(box);
  });
+ if(!part){
+  const nav=el('nav','syNav');nav.setAttribute('aria-label','عرض الحقب بالتتابع');
+  const label=el('span','syStatus');label.setAttribute('aria-live','polite');
+  const items=Array.from(grid.children);
+  function select(index){
+   items.forEach((card,i)=>card.hidden=index>=0&&Math.floor(i/3)!==index);
+   Array.from(nav.querySelectorAll('button')).forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===index+1)));
+   label.textContent=index<0?'من اليمين إلى اليسار، ثم السطر التالي':'السطر '+(index+1)+' من 5';
+  }
+  for(let n=-1;n<5;n++){
+   const btn=el('button','',n<0?'جميع الحقب':'⁦'+(n*3+1)+'–'+(n*3+3)+'⁩');
+   btn.type='button';btn.onclick=()=>select(n);nav.append(btn);
+  }
+  nav.append(label);grid.before(nav);select(-1);
+ }
  a.append(el('small','syNote','يمثل العلم الفرنسي سلطة الاحتلال أثناء التقسيم، وكانت للأقاليم رايات مختلفة.'));
  return a
 }
@@ -665,7 +711,7 @@ function withScholarYears(row){
    const bc=en==='Ctesibius';
    const label=lang?(approx?'c. ':'')+years+(bc?' BCE':''):(approx?'نحو ':'')+'\u2066'+years+'\u2069'+(bc?' ق.م.':'');
    if(lang)out[i]=out[i].replace("Al-Jazari’s clock","the clock of Al-Jazari").replace(name+'’s pile','The pile developed by '+name).replace(name+'’s station','the station operated by '+name).replace('Ray Solomonoff’s notes','notes by Ray Solomonoff').replace('American participant notes by Ray Solomonoff','Notes by American participant Ray Solomonoff').replace('one of German physicist Gustav Kirchhoff’s laws','one of the laws of German physicist Gustav Kirchhoff').replace('German physicist Gustav Kirchhoff’s voltage law','the voltage law of German physicist Gustav Kirchhoff');
-   out[i]=out[i].replace(name,name+' ('+label+')');
+   out[i]=out[i].replace(name==='الخوارزمي'?/الخوارزمي(?![ء-ي])/:name,name+' ('+label+')');
   }
  }
  return out;
@@ -984,19 +1030,19 @@ fixed.onclick=async()=>{
  try{
   if(!fixedURL){
    statusPDF.textContent='جار تحميل النسخة المنشورة والتحقق منها…';
-   const response=await fetch('assets/lectures/al-jazari-3bc35e42.pdf.enc');
+   const response=await fetch('assets/lectures/al-jazari-e92a4c75.pdf.enc');
    if(!response.ok)throw Error('Missing published file');
    const encoded=await response.text();
-   if(encoded.length!==9134372)throw Error('Incomplete file');
+   if(encoded.length!==9518792)throw Error('Incomplete file');
    const binary=atob(encoded),packed=new Uint8Array(binary.length);
    for(let i=0;i<binary.length;i++)packed[i]=binary.charCodeAt(i);
    const payload=await crypto.subtle.decrypt({name:'AES-GCM',iv:packed.subarray(0,12)},cipher,packed.subarray(12));
    const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',payload)),x=>x.toString(16).padStart(2,'0')).join('');
-   if(digest!=='3bc35e425e37409f71cac0eb0fd7fe5656fd47515dbfb5fba46b1ee635b1169f')throw Error('Unexpected version');
+   if(digest!=='e92a4c7593717bf6a6ecb3ce3e0d446ee00fde00ea2633e6cc7d51473d2a16bb')throw Error('Unexpected version');
    fixedURL=URL.createObjectURL(new Blob([payload],{type:'application/pdf'}));
   }
   const link=document.createElement('a');
-  link.href=fixedURL;link.download='Al-Jazari-Ilmenau-Homs.pdf';
+  link.href=fixedURL;link.download='Al-Jazari-Timeline.pdf';
   link.textContent='تحميل النسخة المتحقق منها مجددا';link.style.color='inherit';
   statusPDF.replaceChildren(link);link.click();
  }catch(err){
