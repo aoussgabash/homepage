@@ -75,6 +75,11 @@ dialog::backdrop{background:rgba(2,8,15,.82);backdrop-filter:blur(7px)}
 .presenterCover .cover-footer small,.presenterCover .cover-footer a{color:#87e1d8;font-size:.83em}
 @media screen and (max-width:560px){.presenterCover .cover-footer{flex-direction:column;gap:.6em}.presenterCover .cover-footer img{width:6em;height:6em}.presenterCover .cover-header strong{font-size:1.42em}}
 @media print{#print-deck .slide-page.presenterCover{font-size:17pt;padding:10mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style><style>
+.slide-page.pilePage .pairedArt>img.voltaPile{display:block;width:auto;height:auto;max-width:100%;margin:auto;border-radius:0;object-fit:contain}
+#deck:fullscreen .pilePage .pairedArt>img.voltaPile{max-height:30vh}
+#deck:fullscreen .pilePage .scholarPortrait img{max-height:16vh}
+#print-deck .slide-page.pilePage .pairedArt>img.voltaPile{width:39mm;height:auto;max-height:none;overflow:visible}
 </style></head><body>
 <header class="site-header" dir="ltr"><div class="container nav-wrap"><a class="brand brand-identity" href="/" aria-label="AG academic homepage | الصفحة الأكاديمية الرئيسية">
         <img class="brand-logo" src="assets/brand/AG.svg" width="52" height="52" alt="AG Academic Ecosystem logo | شعار منظومة AG الأكاديمية">
@@ -288,8 +293,8 @@ async function setupDeck(lecture,rawKey){
  'تذكر سورة العنكبوت أن نوحا عليه السلام لبث في قومه 950 سنة قبل الطوفان. وجاء في حديث أبي أمامة أن بين آدم ونوح عشرة قرون، وفي رواية أخرى مثلها بين نوح وإبراهيم. وقد يعني القرن جيلا أو مائة سنة. وذكر سلمان الفارسي أن الفترة بين عيسى ومحمد ﷺ كانت 600 سنة.',
  'Qur’an 29:14 gives Noah’s time among his people before the flood as 950 years. A hadith reports ten qurūn between Adam and Noah. Another version gives the same interval from Noah to Abraham. A qarn can mean a generation or a century. Salman al-Farisi reported 600 years between Jesus and Muhammad.',[0,1,2,3,4]);
  const refs=band('chronoAnnals','تقديرات أوشر وفق الكتاب المقدس · 1650–1654','James Ussher’s biblical chronology',
- 'حسب المؤرخ الإيرلندي جيمس أوشر في القرن السابع عشر 1656 سنة من خلق آدم إلى الطوفان. تختلف نقطة النهاية هنا عن حديث آدم ونوح. التواريخ الستة أدناه تقديرات أوشر، ولا تثبتها النصوص الإسلامية أو الأدلة الأثرية على هذا التحديد.',
- 'In the 17th century, Irish scholar James Ussher counted 1,656 years from Adam’s creation to the flood. The hadith refers to Noah, not specifically to the flood. The six dates below are Ussher’s estimates. Islamic texts and archaeology do not establish these exact years.',[5,6]);
+ 'حسب المؤرخ الإيرلندي جيمس أوشر (⁦1581–1656⁩) 1656 سنة من خلق آدم إلى الطوفان. تختلف نقطة النهاية هنا عن حديث آدم ونوح. التواريخ الستة أدناه تقديرات أوشر، ولا تثبتها النصوص الإسلامية أو الأدلة الأثرية على هذا التحديد.',
+ 'In the 17th century, Irish scholar James Ussher (1581–1656) counted 1,656 years from Adam’s creation to the flood. The hadith refers to Noah, not specifically to the flood. The six dates below are Ussher’s estimates. Islamic texts and archaeology do not establish these exact years.',[5,6]);
  const list=make('ol','chronoDates');
  for(const [ar,en] of periods){const li=make('li','');li.append(make('div','',ar,'rtl'),make('div','',en,'ltr'));list.append(li)}
  refs.before(list);
@@ -557,13 +562,13 @@ function flagsPage(row,part=0){
 }
  function scholarDates(key){
  const entries={
- inflow:['ولد نحو 285 ق.م. في الإسكندرية بمصر. عاش نحو 63 عاما.','Born c. 285 BCE in Alexandria, Egypt. Lived about 63 years.','https://snl.no/Ktesibios'],
- algebra:['ولد نحو 780 م، ويرجح أن مولده في خوارزم بآسيا الوسطى. عاش نحو 70 عاما.','Born c. 780 CE, possibly in Khwarazm, Central Asia. Lived about 70 years.','https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/'],
- elephant:['يروى أنه ولد عام 1136 م في جزيرة ابن عمر وعاش نحو 70 عاما. هذه التقديرات غير مؤكدة.','His reported birth in Cizre in 1136 CE and lifespan of about 70 years are uncertain.','https://aljazaribook.com/en/2026/01/25/what-do-we-know-about-al-jazari-part-a/'],
- volta:['ولد في 18 شباط 1745 في كومو، إيطاليا. عاش 82 عاما.','Born 18 February 1745 in Como, Italy. Lived 82 years.','https://collection.sciencemuseumgroup.org.uk/people/ap30549/volta-alessandro'],
- computers:['ولد في 22 حزيران 1910 في برلين، ألمانيا. عاش 85 عاما.','Born 22 June 1910 in Berlin, Germany. Lived 85 years.','https://mathshistory.st-andrews.ac.uk/Biographies/Zuse/'],
- dartmouth:['ولد في 23 حزيران 1912 في لندن، بريطانيا. عاش 41 عاما.','Born 23 June 1912 in London, UK. Lived 41 years.','https://mathshistory.st-andrews.ac.uk/Biographies/Turing/'],
- optim:['ولد في 4 شباط 1921 في باكو، أذربيجان. عاش 96 عاما.','Born 4 February 1921 in Baku, Azerbaijan. Lived 96 years.','https://engineering.berkeley.edu/news/2017/09/remembering-lotfi-zadeh/']
+ inflow:['ولد نحو 285 ق.م. في الإسكندرية بمصر. توفي نحو 222 ق.م. وعاش نحو 63 عاما.','Born c. 285 BCE in Alexandria, Egypt. Died c. 222 BCE. Lived about 63 years.','https://snl.no/Ktesibios'],
+ algebra:['ولد نحو 780 م، ويرجح أن مولده في خوارزم بآسيا الوسطى. توفي نحو 850 م وعاش نحو 70 عاما.','Born c. 780 CE, possibly in Khwarazm, Central Asia. Died c. 850 CE. Lived about 70 years.','https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/'],
+ elephant:['يروى أنه ولد عام 1136 م في جزيرة ابن عمر وتوفي نحو 1206 م وعاش نحو 70 عاما. هذه التقديرات غير مؤكدة.','His reported birth in Cizre in 1136 CE, death around 1206 and lifespan of about 70 years are uncertain.','https://aljazaribook.com/en/2026/01/25/what-do-we-know-about-al-jazari-part-a/'],
+ volta:['ولد في 18 شباط 1745 في كومو، إيطاليا. توفي في 5 آذار 1827. عاش 82 عاما.','Born 18 February 1745 in Como, Italy. Died 5 March 1827. Lived 82 years.','https://collection.sciencemuseumgroup.org.uk/people/ap30549/volta-alessandro'],
+ computers:['ولد في 22 حزيران 1910 في برلين، ألمانيا. توفي في 18 كانون الأول 1995. عاش 85 عاما.','Born 22 June 1910 in Berlin, Germany. Died 18 December 1995. Lived 85 years.','https://mathshistory.st-andrews.ac.uk/Biographies/Zuse/'],
+ dartmouth:['ولد في 23 حزيران 1912 في لندن، بريطانيا. توفي في 7 حزيران 1954. عاش 41 عاما.','Born 23 June 1912 in London, UK. Died 7 June 1954. Lived 41 years.','https://mathshistory.st-andrews.ac.uk/Biographies/Turing/'],
+ optim:['ولد في 4 شباط 1921 في باكو، أذربيجان. توفي في 6 أيلول 2017. عاش 96 عاما.','Born 4 February 1921 in Baku, Azerbaijan. Died 6 September 2017. Lived 96 years.','https://engineering.berkeley.edu/news/2017/09/remembering-lotfi-zadeh/']
  };
  const [ar,en,url]=entries[key],bio=document.createElement('a');
  bio.href=url;bio.target='_blank';bio.rel='noopener noreferrer';bio.className='scholarDates';bio.title='مرجع السيرة | Biography';
@@ -599,7 +604,47 @@ function addScholarPortrait(article,key){
  info.append(el('strong',ar,'rtl'),el('strong',en,'ltr'),el('div',arNote,'rtl'),el('div',enNote,'ltr'),credits);
  panel.append(photo,info,scholarDates(key));fig.prepend(panel)
 }
- function page(row){
+ const scholarYears=[
+ ['الجزري','Al-Jazari','1136–1206',true],['كتسيبيوس','Ctesibius','285–222',true],['الخوارزمي','Al-Khwarizmi','780–850',true],
+ ['فولتا','Volta','1745–1827'],['تسوزه','Zuse','1910–1995'],['تورينغ','Turing','1912–1954'],['زاده','Zadeh','1921–2017'],
+ ['ماركوني','Marconi','1874–1937'],['نايكويست','Nyquist','1889–1976'],['كيلبي','Kilby','1923–2005'],['هولاند','Holland','1929–2015'],['زوريكين','Zworykin','1889–1982'],
+ ['ماكولوتش','McCulloch','1898–1969'],['بيتس','Pitts','1923–1969'],['سولومونوف','Solomonoff','1926–2009'],['كيرشوف','Kirchhoff','1824–1887']
+];
+function withScholarYears(row){
+ if(row[4]==='presenter-cover')return row;
+ const out=row.slice();
+ for(const [ar,en,years,approx] of scholarYears){
+  for(const lang of [0,2]){
+   const name=lang?en:ar;
+   const i=out[lang+1].includes(name)?lang+1:lang;
+   if(!out[i].includes(name)||out[i].includes(years)||out[i].includes(years.replace('–','-')))continue;
+   const bc=en==='Ctesibius';
+   const label=lang?(approx?'c. ':'')+years+(bc?' BCE':''):(approx?'نحو ':'')+'\u2066'+years+'\u2069'+(bc?' ق.م.':'');
+   if(lang)out[i]=out[i].replace("Al-Jazari’s clock","the clock of Al-Jazari").replace(name+'’s pile','The pile developed by '+name).replace(name+'’s station','the station operated by '+name).replace('Ray Solomonoff’s notes','notes by Ray Solomonoff').replace('American participant notes by Ray Solomonoff','Notes by American participant Ray Solomonoff').replace('one of German physicist Gustav Kirchhoff’s laws','one of the laws of German physicist Gustav Kirchhoff').replace('German physicist Gustav Kirchhoff’s voltage law','the voltage law of German physicist Gustav Kirchhoff');
+   out[i]=out[i].replace(name,name+' ('+label+')');
+  }
+ }
+ return out;
+}
+let pileBitmap;
+function preparePile(img){
+ img.className='voltaPile';
+ img.loading='eager';img.decoding='sync';
+ if(!pileBitmap){
+  const source=new Image();
+  source.src=img.src;
+  pileBitmap=source.decode().then(()=>{
+   const c=document.createElement('canvas');
+   c.width=source.naturalWidth;c.height=source.naturalHeight;
+   const ctx=c.getContext('2d',{alpha:false});
+   ctx.drawImage(source,0,0);
+   return c.toDataURL('image/png');
+  }).catch(()=>source.src);
+ }
+ return pileBitmap.then(src=>{img.src=src;return img.decode()});
+}
+function page(row){
+ if(draftKey===energyKey)row=withScholarYears(row);
  if(row[4]==='presenter-cover'){
   const cover=document.createElement('article');cover.className='slide-page presenterCover';
   cover.innerHTML='<div class="cover-header" dir="rtl"><strong></strong><div></div></div><div class="cover-section" dir="ltr"><strong></strong><div></div></div><div class="cover-footer" dir="ltr"><img src="assets/brand/AG.jpg" alt="د. أوس غباش"><div dir="rtl"><small>إعداد وتقديم</small><b>الدكتور المهندس أوس غباش</b><div dir="ltr">Dr.-Ing. Aouss Gabash</div><b dir="ltr">Senior Member, IEEE</b><small>عضو منذ 2012 وعضو أقدم منذ 2022</small><a dir="ltr" href="https://aoussgabash.com/" target="_blank" rel="noopener">aoussgabash.com</a></div></div>';
@@ -633,6 +678,7 @@ function addScholarPortrait(article,key){
    }catch{return src}
   }
   image.src=germanFigureDates(art.image);
+  if(row[4]==='volta'){article.classList.add('pilePage');image.readyForPrint=preparePile(image).catch(()=>{image.src=art.image;return image.decode()})}
    if(row[4]==='overview'){
     // Crop only the modern section of the original SVG; the historical artwork is retained.
     try{
@@ -723,13 +769,13 @@ function addScholarPortrait(article,key){
   byId('edit-slide').hidden=['sy-flags','sy-universities'].includes(slides[current][4]);byId('add-slide').hidden=draftKey===energyKey;
   byId('slide').replaceChildren(page(slides[current]));byId('slide-count').textContent=(current+1)+' / '+slides.length;
   byId('prev-slide').disabled=current===0;byId('next-slide').disabled=current===slides.length-1;
-  byId('print-deck').replaceChildren(...slides.flatMap(r=>r[4]==='sy-flags'?[flagsPage(r,1),flagsPage(r,2)]:[page(r)]))
+  byId('print-deck').replaceChildren(...slides.flatMap(r=>r[4]==='sy-flags'?[flagsPage(withScholarYears(r),1),flagsPage(withScholarYears(r),2)]:[page(r)]))
  }
  function edit(newSlide){adding=newSlide;fields.forEach((f,i)=>f.value=newSlide?'':slides[current][i]);form.hidden=false;byId('save-error').textContent='';fields[0].focus()}
  function move(n){if(!form.hidden)return;current=Math.max(0,Math.min(slides.length-1,current+n));render()}
  byId('prev-slide').onclick=()=>move(-1);byId('next-slide').onclick=()=>move(1);
  byId('edit-slide').onclick=()=>edit(false);byId('add-slide').onclick=()=>edit(true);byId('cancel-edit').onclick=()=>form.hidden=true;
- byId('export-slides').onclick=async()=>{await Promise.allSettled(Array.from(byId('print-deck').querySelectorAll('img'),img=>img.decode()));window.print()};
+ byId('export-slides').onclick=async()=>{await Promise.allSettled(Array.from(byId('print-deck').querySelectorAll('img'),img=>img.readyForPrint||img.decode()));await document.fonts.ready;window.print()};
  const full=byId('full-slide');full.hidden=!document.fullscreenEnabled;
  full.onclick=()=>document.fullscreenElement?document.exitFullscreen():byId('deck').requestFullscreen();
  document.addEventListener('keydown',e=>{if(document.fullscreenElement&&form.hidden&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(e.key==='ArrowLeft'?1:-1)}});
