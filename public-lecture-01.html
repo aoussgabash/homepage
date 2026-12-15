@@ -96,7 +96,7 @@ dialog::backdrop{background:rgba(2,8,15,.82);backdrop-filter:blur(7px)}
 .gabash-path .rsIntro{padding:10px 12px;border-right:4px solid var(--accent);background:var(--panel);gap:3px;font-size:.94em}
 @media screen and (max-width:760px){.gpPair{grid-template-columns:minmax(0,1fr)}.gpZoom img{height:auto}}
 @media print{#print-deck .slide-page.gabash-path{font-size:18px;line-height:1.24;gap:9px}#print-deck .gpZoom img{height:285px}#print-deck .gabash-path .rsIntro{padding:6px 10px}}
-</style><style>.caseSlide .rsBody{gap:20px}.caseSlide .rsStep{padding:14px 5px}.caseSlide .rsChain{gap:10px}.caseDetail,.caseClose{display:grid;gap:6px}.caseDetail{border-top:1px solid #7694a7;padding-top:12px}.caseDetail [dir=ltr],.caseClose [dir=ltr]{color:var(--soft);font-size:.87em}.caseClose{background:var(--panel);border-right:4px solid var(--accent);padding:12px 16px}.caseClose strong{color:var(--accent)}
+</style><style>.slide-page.homs-lab.caseSlide .rsBody{gap:10px}.homs-lab .caseDetail{padding-top:7px;gap:3px}.caseSlide .rsBody{gap:20px}.caseSlide .rsStep{padding:14px 5px}.caseSlide .rsChain{gap:10px}.caseDetail,.caseClose{display:grid;gap:6px}.caseDetail{border-top:1px solid #7694a7;padding-top:12px}.caseDetail [dir=ltr],.caseClose [dir=ltr]{color:var(--soft);font-size:.87em}.caseClose{background:var(--panel);border-right:4px solid var(--accent);padding:12px 16px}.caseClose strong{color:var(--accent)}
 @media print{#print-deck .slide-page.research.caseSlide{font-size:21px;gap:16px}#print-deck .caseSlide .rsBody{gap:18px}}
 </style><style>.slide-page.research.two-grids{padding:18px;gap:12px}
 .two-grids .rsHead{text-align:center}.two-grids .rsHead div{text-align:center;font-size:1em}
@@ -180,7 +180,7 @@ if(!savedStudioKey)document.getElementById('login').showModal();
 <section id="library" class="project-card" hidden></section><section id="deck" aria-label="عرض الشرائح" hidden>
 <div id="slide" aria-live="polite"></div>
 <nav id="deck-nav" aria-label="التنقل بين الشرائح"><button id="prev-slide">السابقة</button><span id="slide-count"></span><button id="next-slide">التالية</button><button id="full-slide">ملء الشاشة</button></nav>
-<div class="deck-tools"><button id="export-slides">تحميل PDF الثابت للعرض بملء الشاشة</button><span id="fixed-status" role="status">النسخة المنشورة · 20 صفحة · 7.2 MB</span></div><div class="deck-tools"><button id="edit-slide">تعديل الشريحة</button><button id="add-slide">إضافة شريحة</button><button id="draft-pdf">تصدير المسودة من المتصفح</button><button id="print-slides">طباعة PDF بنص قابل للبحث</button></div>
+<div class="deck-tools"><button id="export-slides">تحميل PDF الثابت للعرض بملء الشاشة</button><span id="fixed-status" role="status">النسخة المنشورة · 20 صفحة · 7.3 MB</span></div><div class="deck-tools"><button id="edit-slide">تعديل الشريحة</button><button id="add-slide">إضافة شريحة</button><button id="draft-pdf">تصدير المسودة من المتصفح</button><button id="print-slides">طباعة PDF بنص قابل للبحث</button></div>
 <form id="slide-form" hidden><p>تحفظ تعديلاتك مشفرة في هذا المتصفح. للتقديم دون إنترنت، احفظ نسخة PDF بعد الانتهاء.</p>
 <label>العنوان بالعربية<input id="ar-title" maxlength="120" required dir="rtl"></label><label>النص بالعربية<textarea id="ar-body" maxlength="450" rows="4" dir="rtl"></textarea></label>
 <label>العنوان بالإنكليزية<input id="en-title" maxlength="140" required dir="ltr"></label><label>النص بالإنكليزية<textarea id="en-body" maxlength="500" rows="4" dir="ltr"></textarea></label>
@@ -819,8 +819,10 @@ if(['context-lab','homs-lab','battery-lab','pilot-close'].includes(key)){
  }else if(key==='homs-lab'){
   intro(body);
   chain(body,[['10 MB','ملف المحاضرة','Lecture file'],['80 Mb','حجم البيانات','Data size'],['2 Mb/s','زمن الرفع 40 ثانية','40 s upload'],['20 Mb/s','زمن الرفع 4 ثوان','4 s upload']]);
-  detail('في 15.12.2026 وقعت الهيئة الناظمة للاتصالات والبريد في دمشق اتفاقية مع سبيس إكس لترخيص خدمة ستارلينك للإنترنت الفضائي في عموم سوريا. السرعتان أعلاه مثالان لحساب زمن الرفع، وتختلف سرعة الخدمة الفعلية حسب ظروف الاستخدام.','On 15 December 2026, Syria’s telecom regulator signed an agreement with SpaceX in Damascus to license Starlink satellite internet nationwide. The two upload rates above are illustrative. Actual speeds vary.');
-  source('الجزيرة · Starlink · 15.12.2026','https://www.aljazeera.net/news/2026/12/15/%D8%B3%D9%88%D8%B1%D9%8A%D8%A7-%D8%AA%D9%88%D9%82%D9%8A%D8%B9-%D8%A7%D8%AA%D9%81%D8%A7%D9%82%D9%8A%D8%A9-%D9%81%D9%8A-%D8%AF%D9%85%D8%B4%D9%82-%D9%84%D8%AA%D8%B1%D8%AE%D9%8A%D8%B5');
+  detail('ستارلينك شبكة إنترنت فضائي تملكها وتشغلها شركة سبيس إكس الأمريكية، التي أسسها إيلون ماسك في 14.03.2002. وفي 16.01.2015 أعلن ماسك في سياتل عن مشروع الشبكة.','Starlink is a satellite internet network owned and operated by SpaceX. Elon Musk founded the US company on 14 March 2002 and announced the project in Seattle on 16 January 2015.');
+  detail('في 15.12.2026 وقعت الهيئة الناظمة للاتصالات والبريد في دمشق اتفاقية مع سبيس إكس لترخيص ستارلينك في عموم سوريا. سرعتا الرفع في المثال افتراضيتان.','On 15 December 2026, Syria’s telecom regulator signed an agreement with SpaceX in Damascus to license Starlink nationwide. Both upload rates are illustrative.');
+  source('Starlink','https://starlink.com/satellite-operators');source('SpaceX · 2002','https://content.spacex.com/cms-assets/FINAL_Documents%20and%20Updates/SpaceX%20-%20EU%20Prospectus%20%28Approved%20by%20Bafin%29%20-%20June%205%2C%202026.pdf#page=62');source('GeekWire · 2015','https://www.geekwire.com/2015/photos-spacex-founder-elon-musk-unveils-new-10b-space-internet-plan-private-seattle-event/');
+  source('الجزيرة · 15.12.2026','https://www.aljazeera.net/news/2026/12/15/%D8%B3%D9%88%D8%B1%D9%8A%D8%A7-%D8%AA%D9%88%D9%82%D9%8A%D8%B9-%D8%A7%D8%AA%D9%81%D8%A7%D9%82%D9%8A%D8%A9-%D9%81%D9%8A-%D8%AF%D9%85%D8%B4%D9%82-%D9%84%D8%AA%D8%B1%D8%AE%D9%8A%D8%B5');
   close('خادم وموجه لأربع ساعات قبل خسائر التحويل والتبريد. من أين تأتي هذه الطاقة؟','Server and router demand     ·     300 W × 4 h = 1.2 kWh');
   source('Cloud data residency','https://help.openai.com/en/articles/9903489');source('IEA · Energy and AI','https://www.iea.org/reports/energy-and-ai')
  }else if(key==='battery-lab'){
@@ -1080,15 +1082,15 @@ fixed.onclick=async()=>{
  try{
   if(!fixedURL){
    statusPDF.textContent='جار تحميل النسخة المنشورة والتحقق منها…';
-   const response=await fetch('assets/lectures/al-jazari-83c1b679.pdf.enc');
+   const response=await fetch('assets/lectures/al-jazari-3bc50793.pdf.enc');
    if(!response.ok)throw Error('Missing published file');
    const encoded=await response.text();
-   if(encoded.length!==9617680)throw Error('Incomplete file');
+   if(encoded.length!==9696232)throw Error('Incomplete file');
    const binary=atob(encoded),packed=new Uint8Array(binary.length);
    for(let i=0;i<binary.length;i++)packed[i]=binary.charCodeAt(i);
    const payload=await crypto.subtle.decrypt({name:'AES-GCM',iv:packed.subarray(0,12)},cipher,packed.subarray(12));
    const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',payload)),x=>x.toString(16).padStart(2,'0')).join('');
-   if(digest!=='83c1b6792a63df398463c8ccfa8b020fec4e4e190efab4983c1b977cf8efcbc6')throw Error('Unexpected version');
+   if(digest!=='3bc507933dd4613ce0715905503af15e643aa4a759719258a8e1c510a6a3218f')throw Error('Unexpected version');
    fixedURL=URL.createObjectURL(new Blob([payload],{type:'application/pdf'}));
   }
   const link=document.createElement('a');
