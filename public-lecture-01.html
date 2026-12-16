@@ -179,6 +179,8 @@ dialog::backdrop{background:rgba(2,8,15,.82);backdrop-filter:blur(7px)}
 #print-deck .chronoDates li{padding:.35mm}
 #print-deck .chronoLinks{font-size:10pt}
 }
+</style><style>.grid-link .tieLine{background:var(--panel);border-inline-start:5px solid var(--accent);padding:8px 12px;gap:4px;line-height:1.32}.grid-link .rsStep:first-child b{white-space:nowrap}
+@media print{#print-deck .slide-page.research.grid-link{font-size:18px;gap:8px;padding:5mm 9mm}#print-deck .research.grid-link .rsFig img{max-height:207px}#print-deck .grid-link .rsStep{padding:7px 4px}#print-deck .grid-link .rsIntro{gap:4px;line-height:1.22}}
 </style></head><body>
 <header class="site-header" dir="ltr"><div class="container nav-wrap"><a class="brand brand-identity" href="/" aria-label="AG academic homepage | الصفحة الأكاديمية الرئيسية">
         <img class="brand-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMzAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+Cjx0aXRsZSBpZD0idGl0bGUiPkFHPC90aXRsZT4KPGRlc2MgaWQ9ImRlc2MiPlNpbXBsaWZpZWQgQUcgbWFzdGVyIGxvZ28gd2l0aCB0d28gY2lyY3VsYXIgcmluZ3MuPC9kZXNjPgo8ZGVmcz4KICA8bGluZWFyR3JhZGllbnQgaWQ9ImJsdWUiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgIDxzdG9wIHN0b3AtY29sb3I9IiMzOGJkZjgiLz4KICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzI1NjNlYiIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJnb2xkIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICA8c3RvcCBzdG9wLWNvbG9yPSIjZmRlNjhhIi8+CiAgICA8c3RvcCBvZmZzZXQ9Ii41IiBzdG9wLWNvbG9yPSIjZmJiZjI0Ii8+CiAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNkOTc3MDYiLz4KICA8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+CjxyZWN0IHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiByeD0iMzYiIGZpbGw9IiMwNzExMWYiLz4KPGNpcmNsZSBjeD0iMTUwIiBjeT0iMTUwIiByPSIxMDgiIGZpbGw9IiMwYjFjMzEiIHN0cm9rZT0iIzM4YmRmOCIgc3Ryb2tlLXdpZHRoPSI1Ii8+CjxjaXJjbGUgY3g9IjE1MCIgY3k9IjE1MCIgcj0iOTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZiYmYyNCIgc3Ryb2tlLXdpZHRoPSI0Ii8+Cjx0ZXh0IHg9IjcyIiB5PSIxOTEiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMjYiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9InVybCgjZ29sZCkiPkE8L3RleHQ+Cjx0ZXh0IHg9IjE0NSIgeT0iMTkxIiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTI2IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSJ1cmwoI2JsdWUpIj5HPC90ZXh0Pgo8L3N2Zz4=" width="52" height="52" alt="AG Academic Ecosystem logo | شعار منظومة AG الأكاديمية">
@@ -199,7 +201,7 @@ if(!savedStudioKey)document.getElementById('login').showModal();
 <section id="library" class="project-card" hidden></section><section id="deck" aria-label="عرض الشرائح" hidden>
 <div id="slide" aria-live="polite"></div>
 <nav id="deck-nav" aria-label="التنقل بين الشرائح"><button id="prev-slide">السابقة</button><span id="slide-count"></span><button id="next-slide">التالية</button><button id="full-slide">ملء الشاشة</button></nav>
-<div class="deck-tools"><button id="export-slides">تحميل PDF الثابت للعرض بملء الشاشة</button><span id="fixed-status" role="status">النسخة المنشورة · 20 صفحة · 7.4 MB</span></div><div class="deck-tools"><button id="edit-slide">تعديل الشريحة</button><button id="add-slide">إضافة شريحة</button><button id="draft-pdf">توليد PDF من الشرائح الحالية</button><button id="print-slides">طباعة PDF بنص قابل للبحث</button></div>
+<div class="deck-tools"><button id="export-slides">تحميل PDF الثابت للعرض بملء الشاشة</button><span id="fixed-status" role="status">النسخة المنشورة · 20 صفحة · 7.5 MB</span></div><div class="deck-tools"><button id="edit-slide">تعديل الشريحة</button><button id="add-slide">إضافة شريحة</button><button id="draft-pdf">توليد PDF من الشرائح الحالية</button><button id="print-slides">طباعة PDF بنص قابل للبحث</button></div>
 <form id="slide-form" hidden><p>تحفظ تعديلاتك مشفرة في هذا المتصفح. للتقديم دون إنترنت، احفظ نسخة PDF بعد الانتهاء.</p>
 <label>العنوان بالعربية<input id="ar-title" maxlength="120" required dir="rtl"></label><label>النص بالعربية<textarea id="ar-body" maxlength="450" rows="4" dir="rtl"></textarea></label>
 <label>العنوان بالإنكليزية<input id="en-title" maxlength="140" required dir="ltr"></label><label>النص بالإنكليزية<textarea id="en-body" maxlength="500" rows="4" dir="ltr"></textarea></label>
@@ -906,14 +908,18 @@ if(key==='gabash-path'){
  }else{
   const grid=key==='grid-link';
   if(grid){
-   chain(body,[['EHV','جهد فائق','Extra-high voltage'],['HV','جهد عال','High voltage'],['MV','جهد متوسط','Medium voltage'],['LV','جهد منخفض','Low voltage']]);
+   chain(body,[['EHV · 400 kV','جهد فائق','Extra-high voltage'],['HV','جهد عال','High voltage'],['MV','جهد متوسط','Medium voltage'],['LV','جهد منخفض','Low voltage']]);
    el(body,'small','rsNote','مخطط تعليمي لمستويات الجهد · Illustrative voltage hierarchy')
   }
   const link=el(body,'a','rsFig');link.target='_blank';link.rel='noopener';const img=el(link,'img','');img.alt=grid?'تبادل القدرة بين شبكتين عبر محول':'البنية الوظيفية لغرفة التحكم بالشبكة';
   embeddedPhoto(img,link,key);
   const notes=el(body,'div','rsNotes');intro(notes);
   if(grid){
-   source('Aouss Gabash · Energies 16 (2023), 6139 · Fig. 5 · Bidirectional A-R-OPF · doi:10.3390/en16176139','https://doi.org/10.3390/en16176139');
+   const tie=el(body,'div','rsIntro tieLine');
+   el(tie,'div','','في 06.12.2026 دُشّن خط الربط بين بيرجيك التركية ومحطة حلب (F) بجهد 400 كيلوفولت وطول نحو 115 كم. استجرّت سوريا عند التدشين 250 ميغاواط من أصل 500 ميغاواط متاحة للنقل.','rtl');
+   el(tie,'div','','The 400 kV line from Birecik, Türkiye, to Aleppo F, Syria, spans about 115 km. At inauguration on 6 December 2026, Syria imported 250 MW of the line’s 500 MW capacity.','ltr');
+   source('SANA · 06.12.2026','https://sana.sy/locals/2655337/');source('TEİAŞ · 07.12.2026','https://www.teias.gov.tr/haberler/400-kv-birecik-hes-halep-enterkonneksiyon-hatti-teias-tarafindan-devreye-alindi');
+   source('Aouss Gabash · Energies 16 (2023), 6139 · Fig. 5','https://doi.org/10.3390/en16176139');
    source('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/')
   }else{
    const n=el(notes,'div','rsDecision');
@@ -1118,19 +1124,19 @@ fixed.onclick=async()=>{
  try{
   if(!fixedURL){
    statusPDF.textContent='جار تحميل النسخة المنشورة والتحقق منها…';
-   const response=await fetch('assets/lectures/al-jazari-94146a34.pdf.enc',{cache:'no-store'});
+   const response=await fetch('assets/lectures/al-jazari-70440e1b.pdf.enc',{cache:'no-store'});
    if(!response.ok)throw Error('Missing published file');
    const encoded=await response.text();
-   if(encoded.length!==9927400)throw Error('Incomplete file');
+   if(encoded.length!==9977516)throw Error('Incomplete file');
    const binary=atob(encoded),packed=new Uint8Array(binary.length);
    for(let i=0;i<binary.length;i++)packed[i]=binary.charCodeAt(i);
    const payload=await crypto.subtle.decrypt({name:'AES-GCM',iv:packed.subarray(0,12)},cipher,packed.subarray(12));
    const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',payload)),x=>x.toString(16).padStart(2,'0')).join('');
-   if(digest!=='94146a34aea3080f7daa9fe57314fc498e6061ee9ea7839b50ea4312128ab241')throw Error('Unexpected version');
+   if(digest!=='70440e1b31bf8791e988b552bd6bea6f92b29fe53ba5895c9b6be964cf3e33ad')throw Error('Unexpected version');
    fixedURL=URL.createObjectURL(new Blob([payload],{type:'application/pdf'}));
   }
   const link=document.createElement('a');
-  link.href=fixedURL;link.download='Al-Jazari-Full-20p-94146a34.pdf';
+  link.href=fixedURL;link.download='Al-Jazari-Full-20p-70440e1b.pdf';
   link.textContent='تحميل النسخة المتحقق منها مجددا';link.style.color='inherit';
   statusPDF.replaceChildren(link);link.click();
  }catch(err){
