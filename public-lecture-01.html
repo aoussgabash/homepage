@@ -856,10 +856,10 @@ if(key==='gabash-path'){
  }else if(key==='ai-agents'){
   chain(body,[['2022','صياغة جواب','ChatGPT'],['2025','مراجعة خطوات الحل','DeepSeek-R1'],['2026','تخطيط بمساعدة أدوات','Grid agents review']]);
   const visit=el(body,'div','rsIntro visitHangzhou');
-  visit.style.borderInlineStart='4px solid #159c93';
-  visit.style.paddingInlineStart='12px';
-  el(visit,'div','','يقع مقر شركة DeepSeek في هانغتشو بالصين. وفي عام 2017 زرت جامعة تشجيانغ في المدينة نفسها بصفتي باحثا زائرا ضمن برنامج DAAD.','rtl');
-  el(visit,'div','','DeepSeek is based in Hangzhou, China. In 2017, I was a visiting researcher at Zhejiang University in the same city through a DAAD program.','ltr');
+  visit.style.cssText='background:#fff3ce;color:#122f43;border-inline-start:6px solid #d39013;padding:10px 14px;gap:4px';
+  const note=el(visit,'div','','كنت عام 2017 باحثا زائرا في جامعة تشجيانغ ضمن برنامج DAAD في هانغتشو، المدينة الصينية التي تضم مقر DeepSeek.','rtl');
+  note.style.fontWeight='bold';
+  el(visit,'div','','In 2017, I was a DAAD visiting researcher at Zhejiang University in Hangzhou, China. Today, Hangzhou is home to DeepSeek’s headquarters.','ltr').style.color='#24475c';
   source('DeepSeek · Hangzhou','https://cdn.deepseek.com/policies/DeepSeek_Template_for_the_Public_Summary_of_Training_Content_for_GeneralPurpose_AI_model.pdf');
   intro(body);
   const flow=el(body,'div','rsFlow','','ltr');
@@ -1082,15 +1082,15 @@ fixed.onclick=async()=>{
  try{
   if(!fixedURL){
    statusPDF.textContent='جار تحميل النسخة المنشورة والتحقق منها…';
-   const response=await fetch('assets/lectures/al-jazari-851ae0ac.pdf.enc');
+   const response=await fetch('assets/lectures/al-jazari-4c850a49.pdf.enc');
    if(!response.ok)throw Error('Missing published file');
    const encoded=await response.text();
-   if(encoded.length!==9697784)throw Error('Incomplete file');
+   if(encoded.length!==9704476)throw Error('Incomplete file');
    const binary=atob(encoded),packed=new Uint8Array(binary.length);
    for(let i=0;i<binary.length;i++)packed[i]=binary.charCodeAt(i);
    const payload=await crypto.subtle.decrypt({name:'AES-GCM',iv:packed.subarray(0,12)},cipher,packed.subarray(12));
    const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',payload)),x=>x.toString(16).padStart(2,'0')).join('');
-   if(digest!=='851ae0acc2f045b0b9b8ac2bd8cf63903262fcc934c53ea7015c4d99fc4b9aa3')throw Error('Unexpected version');
+   if(digest!=='4c850a49f361f7877765b350156bef83f0eccbf0c95126c7d6260cf3752390a6')throw Error('Unexpected version');
    fixedURL=URL.createObjectURL(new Blob([payload],{type:'application/pdf'}));
   }
   const link=document.createElement('a');
