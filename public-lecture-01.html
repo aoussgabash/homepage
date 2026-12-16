@@ -160,6 +160,25 @@ dialog::backdrop{background:rgba(2,8,15,.82);backdrop-filter:blur(7px)}
 .slide-page>.pageIndex,#print-deck .slide-page>.pageIndex{display:block;position:absolute;top:0;left:0;z-index:2;direction:ltr;unicode-bidi:isolate;background:#086962!important;color:white!important;border-radius:0 0 10px 0;padding:4px 11px;font:bold 16px/1.2 Arial,sans-serif;white-space:nowrap;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 @media screen{#deck .slide-page:has(>.pageIndex){padding-top:36px}}
 @media print{#print-deck .slide-page>.pageIndex{font-size:11pt;padding:3px 9px}#print-deck .slide-page.research.homs-lab{font-size:19px;gap:12px}#print-deck .homs-lab .rsBody{gap:12px}}
+</style><style>@media screen{
+#slide .chronoCover h2{font-size:clamp(1.65rem,2.1vw,2rem)}
+#slide .chronoCover p,#slide .chronoPanel{font-size:clamp(1.18rem,1.48vw,1.5rem);line-height:1.39}
+#slide .chronoCover .chronoDates{font-size:clamp(1.08rem,1.36vw,1.36rem)}
+#slide .chronoCover .chronoLinks{font-size:clamp(1rem,1.2vw,1.2rem)}
+#slide .chronoPanel [dir=ltr]{font-size:.96em}
+}
+@media print{
+#print-deck .slide-page.chronoCover{padding:3mm 7mm;gap:.6mm 4mm;grid-template-columns:2.1fr 1fr}
+#print-deck .chronoCover h2{font-size:16pt;line-height:1.1}
+#print-deck .chronoCover p{font-size:12pt;line-height:1.16;margin:.7mm 0}
+#print-deck .chronoCover figure>img{max-height:24mm}
+#print-deck .chronoPanel{font-size:12.5pt;line-height:1.17}
+#print-deck .chronoBand{margin:1.2mm 0 0;padding:1.2mm 2mm}
+#print-deck .chronoPair,#print-deck .chronoDates{margin:.8mm 0;gap:.6mm 4mm}
+#print-deck .chronoDates{font-size:11.5pt}
+#print-deck .chronoDates li{padding:.35mm}
+#print-deck .chronoLinks{font-size:10pt}
+}
 </style></head><body>
 <header class="site-header" dir="ltr"><div class="container nav-wrap"><a class="brand brand-identity" href="/" aria-label="AG academic homepage | الصفحة الأكاديمية الرئيسية">
         <img class="brand-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMzAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+Cjx0aXRsZSBpZD0idGl0bGUiPkFHPC90aXRsZT4KPGRlc2MgaWQ9ImRlc2MiPlNpbXBsaWZpZWQgQUcgbWFzdGVyIGxvZ28gd2l0aCB0d28gY2lyY3VsYXIgcmluZ3MuPC9kZXNjPgo8ZGVmcz4KICA8bGluZWFyR3JhZGllbnQgaWQ9ImJsdWUiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgIDxzdG9wIHN0b3AtY29sb3I9IiMzOGJkZjgiLz4KICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzI1NjNlYiIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJnb2xkIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICA8c3RvcCBzdG9wLWNvbG9yPSIjZmRlNjhhIi8+CiAgICA8c3RvcCBvZmZzZXQ9Ii41IiBzdG9wLWNvbG9yPSIjZmJiZjI0Ii8+CiAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNkOTc3MDYiLz4KICA8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+CjxyZWN0IHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiByeD0iMzYiIGZpbGw9IiMwNzExMWYiLz4KPGNpcmNsZSBjeD0iMTUwIiBjeT0iMTUwIiByPSIxMDgiIGZpbGw9IiMwYjFjMzEiIHN0cm9rZT0iIzM4YmRmOCIgc3Ryb2tlLXdpZHRoPSI1Ii8+CjxjaXJjbGUgY3g9IjE1MCIgY3k9IjE1MCIgcj0iOTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZiYmYyNCIgc3Ryb2tlLXdpZHRoPSI0Ii8+Cjx0ZXh0IHg9IjcyIiB5PSIxOTEiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMjYiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9InVybCgjZ29sZCkiPkE8L3RleHQ+Cjx0ZXh0IHg9IjE0NSIgeT0iMTkxIiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTI2IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSJ1cmwoI2JsdWUpIj5HPC90ZXh0Pgo8L3N2Zz4=" width="52" height="52" alt="AG Academic Ecosystem logo | شعار منظومة AG الأكاديمية">
@@ -180,7 +199,7 @@ if(!savedStudioKey)document.getElementById('login').showModal();
 <section id="library" class="project-card" hidden></section><section id="deck" aria-label="عرض الشرائح" hidden>
 <div id="slide" aria-live="polite"></div>
 <nav id="deck-nav" aria-label="التنقل بين الشرائح"><button id="prev-slide">السابقة</button><span id="slide-count"></span><button id="next-slide">التالية</button><button id="full-slide">ملء الشاشة</button></nav>
-<div class="deck-tools"><button id="export-slides">تحميل PDF الثابت للعرض بملء الشاشة</button><span id="fixed-status" role="status">النسخة المنشورة · 20 صفحة · 7.3 MB</span></div><div class="deck-tools"><button id="edit-slide">تعديل الشريحة</button><button id="add-slide">إضافة شريحة</button><button id="draft-pdf">توليد PDF من الشرائح الحالية</button><button id="print-slides">طباعة PDF بنص قابل للبحث</button></div>
+<div class="deck-tools"><button id="export-slides">تحميل PDF الثابت للعرض بملء الشاشة</button><span id="fixed-status" role="status">النسخة المنشورة · 20 صفحة · 7.4 MB</span></div><div class="deck-tools"><button id="edit-slide">تعديل الشريحة</button><button id="add-slide">إضافة شريحة</button><button id="draft-pdf">توليد PDF من الشرائح الحالية</button><button id="print-slides">طباعة PDF بنص قابل للبحث</button></div>
 <form id="slide-form" hidden><p>تحفظ تعديلاتك مشفرة في هذا المتصفح. للتقديم دون إنترنت، احفظ نسخة PDF بعد الانتهاء.</p>
 <label>العنوان بالعربية<input id="ar-title" maxlength="120" required dir="rtl"></label><label>النص بالعربية<textarea id="ar-body" maxlength="450" rows="4" dir="rtl"></textarea></label>
 <label>العنوان بالإنكليزية<input id="en-title" maxlength="140" required dir="ltr"></label><label>النص بالإنكليزية<textarea id="en-body" maxlength="500" rows="4" dir="ltr"></textarea></label>
@@ -1099,19 +1118,19 @@ fixed.onclick=async()=>{
  try{
   if(!fixedURL){
    statusPDF.textContent='جار تحميل النسخة المنشورة والتحقق منها…';
-   const response=await fetch('assets/lectures/al-jazari-ac3ba143.pdf.enc',{cache:'no-store'});
+   const response=await fetch('assets/lectures/al-jazari-94146a34.pdf.enc',{cache:'no-store'});
    if(!response.ok)throw Error('Missing published file');
    const encoded=await response.text();
-   if(encoded.length!==9704000)throw Error('Incomplete file');
+   if(encoded.length!==9927400)throw Error('Incomplete file');
    const binary=atob(encoded),packed=new Uint8Array(binary.length);
    for(let i=0;i<binary.length;i++)packed[i]=binary.charCodeAt(i);
    const payload=await crypto.subtle.decrypt({name:'AES-GCM',iv:packed.subarray(0,12)},cipher,packed.subarray(12));
    const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',payload)),x=>x.toString(16).padStart(2,'0')).join('');
-   if(digest!=='ac3ba143c7867c5bd139bb9814994c7aaed3aaf0fbaf6d25925e901f467f61e5')throw Error('Unexpected version');
+   if(digest!=='94146a34aea3080f7daa9fe57314fc498e6061ee9ea7839b50ea4312128ab241')throw Error('Unexpected version');
    fixedURL=URL.createObjectURL(new Blob([payload],{type:'application/pdf'}));
   }
   const link=document.createElement('a');
-  link.href=fixedURL;link.download='Al-Jazari-Full-20p-ac3ba143.pdf';
+  link.href=fixedURL;link.download='Al-Jazari-Full-20p-94146a34.pdf';
   link.textContent='تحميل النسخة المتحقق منها مجددا';link.style.color='inherit';
   statusPDF.replaceChildren(link);link.click();
  }catch(err){
