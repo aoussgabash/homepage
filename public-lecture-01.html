@@ -180,7 +180,7 @@ if(!savedStudioKey)document.getElementById('login').showModal();
 <section id="library" class="project-card" hidden></section><section id="deck" aria-label="عرض الشرائح" hidden>
 <div id="slide" aria-live="polite"></div>
 <nav id="deck-nav" aria-label="التنقل بين الشرائح"><button id="prev-slide">السابقة</button><span id="slide-count"></span><button id="next-slide">التالية</button><button id="full-slide">ملء الشاشة</button></nav>
-<div class="deck-tools"><button id="export-slides">تحميل PDF الثابت للعرض بملء الشاشة</button><span id="fixed-status" role="status">النسخة المنشورة · 20 صفحة · 7.3 MB</span></div><div class="deck-tools"><button id="edit-slide">تعديل الشريحة</button><button id="add-slide">إضافة شريحة</button><button id="draft-pdf">تصدير المسودة من المتصفح</button><button id="print-slides">طباعة PDF بنص قابل للبحث</button></div>
+<div class="deck-tools"><button id="export-slides">تحميل PDF الثابت للعرض بملء الشاشة</button><span id="fixed-status" role="status">النسخة المنشورة · 20 صفحة · 7.3 MB</span></div><div class="deck-tools"><button id="edit-slide">تعديل الشريحة</button><button id="add-slide">إضافة شريحة</button><button id="draft-pdf">توليد PDF من الشرائح الحالية</button><button id="print-slides">طباعة PDF بنص قابل للبحث</button></div>
 <form id="slide-form" hidden><p>تحفظ تعديلاتك مشفرة في هذا المتصفح. للتقديم دون إنترنت، احفظ نسخة PDF بعد الانتهاء.</p>
 <label>العنوان بالعربية<input id="ar-title" maxlength="120" required dir="rtl"></label><label>النص بالعربية<textarea id="ar-body" maxlength="450" rows="4" dir="rtl"></textarea></label>
 <label>العنوان بالإنكليزية<input id="en-title" maxlength="140" required dir="ltr"></label><label>النص بالإنكليزية<textarea id="en-body" maxlength="500" rows="4" dir="ltr"></textarea></label>
@@ -1040,9 +1040,15 @@ function page(row){
   byId('edit-slide').hidden=['sy-flags','sy-universities'].includes(slides[current][4]);byId('add-slide').hidden=draftKey===energyKey;
   byId('slide').replaceChildren(page(slides[current]));numberPage(byId('slide').firstElementChild,current+1,slides.length);byId('slide-count').textContent=(current+1)+' / '+slides.length;
   byId('prev-slide').disabled=current===0;byId('next-slide').disabled=current===slides.length-1;
+  buildPrintDeck();
+ }
+ function buildPrintDeck(){
   byId('print-deck').replaceChildren(...slides.flatMap(r=>r[4]==='sy-flags'?[flagsPage(withScholarYears(r),1),flagsPage(withScholarYears(r),2)]:[page(r)]));
   const pages=byId('print-deck').children;
   Array.from(pages).forEach((a,i)=>numberPage(a,i+1,pages.length));
+  const first=current+1+slides.slice(0,current).filter(r=>r[4]==='sy-flags').length;
+  pdfPosition.textContent='PDF '+first+(slides[current][4]==='sy-flags'?'–'+(first+1):'')+' / '+pages.length;
+  byId('slide-count').append(pdfPosition);
  }
  function edit(newSlide){adding=newSlide;fields.forEach((f,i)=>f.value=newSlide?'':slides[current][i]);form.hidden=false;byId('save-error').textContent='';fields[0].focus()}
  function move(n){
@@ -1076,13 +1082,22 @@ function page(row){
  return new Blob(chunks,{type:'application/pdf'});
 }
 const fixed=byId('export-slides'),statusPDF=byId('fixed-status');
+const mainPDF=document.createElement('button');
+mainPDF.type='button';mainPDF.id='full-lecture-pdf';mainPDF.className='button primary';
+mainPDF.style.marginInlineEnd='12px';mainPDF.textContent='تحميل المحاضرة كاملة (PDF، 20 صفحة)';
+byId('pdf').before(mainPDF);
+mainPDF.onclick=()=>fixed.click();
+const pdfPosition=document.createElement('small');
+pdfPosition.id='pdf-position';pdfPosition.style.cssText='display:block;text-align:center;line-height:1.4;font-size:0.85rem';
+byId('slide-count').dir='ltr';
 let fixedURL;
 fixed.onclick=async()=>{
- fixed.disabled=true;
+ fixed.disabled=mainPDF.disabled=true;
+ mainPDF.textContent='جار تجهيز المحاضرة كاملة…';
  try{
   if(!fixedURL){
    statusPDF.textContent='جار تحميل النسخة المنشورة والتحقق منها…';
-   const response=await fetch('assets/lectures/al-jazari-4c850a49.pdf.enc');
+   const response=await fetch('assets/lectures/al-jazari-4c850a49.pdf.enc',{cache:'no-store'});
    if(!response.ok)throw Error('Missing published file');
    const encoded=await response.text();
    if(encoded.length!==9704476)throw Error('Incomplete file');
@@ -1094,18 +1109,19 @@ fixed.onclick=async()=>{
    fixedURL=URL.createObjectURL(new Blob([payload],{type:'application/pdf'}));
   }
   const link=document.createElement('a');
-  link.href=fixedURL;link.download='Al-Jazari-2026-12-16.pdf';
+  link.href=fixedURL;link.download='Al-Jazari-Full-20p-4c850a49.pdf';
   link.textContent='تحميل النسخة المتحقق منها مجددا';link.style.color='inherit';
   statusPDF.replaceChildren(link);link.click();
  }catch(err){
   statusPDF.textContent='تعذر تحميل النسخة الثابتة أو التحقق منها. تحقق من الاتصال وأعد المحاولة.';
- }finally{fixed.disabled=false}
+ }finally{fixed.disabled=mainPDF.disabled=false;mainPDF.textContent=fixedURL?'تحميل المحاضرة كاملة (PDF، 20 صفحة)':'تعذر التحميل، اضغط لإعادة المحاولة'}
 };
 const showPDF=byId('draft-pdf');
 showPDF.onclick=async()=>{
  const title=showPDF.textContent;
  showPDF.disabled=true;
  try{
+  buildPrintDeck();await document.fonts.ready;
   const pages=Array.from(byId('print-deck').children),images=[];
   const css=Array.from(document.querySelectorAll('style')).flatMap(s=>Array.from(s.sheet?.cssRules||[])).map(rule=>rule.type===4?(rule.conditionText==='print'?Array.from(rule.cssRules,r=>r.cssText).join(''):''):rule.cssText).join('\n');
   const canvas=document.createElement('canvas');canvas.width=2560;canvas.height=1440;
@@ -1126,11 +1142,11 @@ showPDF.onclick=async()=>{
    if(!jpg||jpg.size<18000)throw Error('Empty page');
    images.push(new Uint8Array(await jpg.arrayBuffer()));
   }
-  const link=document.createElement('a');link.download='Al-Jazari-Fullscreen.pdf';link.href=URL.createObjectURL(presentationPDF(images));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),120000);
+  const link=document.createElement('a');link.download='Al-Jazari-Draft-'+Date.now()+'.pdf';link.href=URL.createObjectURL(presentationPDF(images));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),120000);
  }catch(e){console.error(e);alert('تعذر تجهيز نسخة العرض. جرب متصفح Chrome أو استخدم خيار الطباعة.')}
  finally{showPDF.textContent=title;showPDF.disabled=false}
 };
-byId('print-slides').onclick=async()=>{await Promise.allSettled(Array.from(byId('print-deck').querySelectorAll('img'),img=>img.readyForPrint||img.decode()));await document.fonts.ready;window.print()};
+byId('print-slides').onclick=async()=>{buildPrintDeck();await Promise.allSettled(Array.from(byId('print-deck').querySelectorAll('img'),img=>img.readyForPrint||img.decode()));await document.fonts.ready;window.print()};
  const full=byId('full-slide');full.hidden=!document.fullscreenEnabled;
  full.onclick=()=>document.fullscreenElement?document.exitFullscreen():byId('deck').requestFullscreen();
  document.addEventListener('keydown',e=>{if(document.fullscreenElement&&form.hidden&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(e.key==='ArrowLeft'?1:-1)}});
@@ -1166,7 +1182,7 @@ async function openLecture(rawKey){
   for(const p of root.querySelectorAll('p,li'))if(!p.textContent.trim()&&!p.querySelector('a,button,img,input'))p.remove();
  }
  removeLectureNotices(byId('library'));
- byId('pdf').classList.add('button','primary');byId('lock').classList.add('button','secondary');
+ byId('pdf').classList.add('button','secondary');byId('pdf').download='Al-Jazari-Cover-Only.pdf';byId('pdf').textContent='الغلاف فقط (PDF)';byId('lock').classList.add('button','secondary');
  byId('lock').onclick=()=>{try{sessionStorage.removeItem(studioSession)}catch{} URL.revokeObjectURL(byId('pdf').href);location.reload()};
  byId('title').textContent=lecture.title;byId('pdf').href=URL.createObjectURL(new Blob([bytes(lecture.pdf)],{type:'application/pdf'}));
  await setupDeck(lecture,rawKey);
